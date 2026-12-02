@@ -8,709 +8,1066 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --red:#C0392B;
-  --red2:#E74C3C;
-  --nude:#F5EDE0;
-  --nude2:#EEE4D4;
-  --nude3:#E5D8C8;
-  --white:#ffffff;
-  --text:#3A2E28;
-  --muted:#8A7D74;
-  --light:#B0A498;
-  --border:rgba(192,57,43,0.15);
+  --red:#C0392B;--red2:#E74C3C;
+  --nude:#F5EDE0;--nude2:#EEE4D4;--nude3:#E5D8C8;--white:#fff;
+  --text:#3A2E28;--muted:#8A7D74;--light:#B0A498;
+  --border:rgba(192,57,43,.15);
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --pad:4rem;
 }
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--nude);color:var(--text);overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--nude);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+section,header{scroll-margin-top:70px}
+.serif{font-family:'DM Serif Display',serif}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,237,224,0.97);backdrop-filter:blur(16px);padding:0 5rem;height:64px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
-.nav-logo{font-family:'DM Serif Display',serif;color:var(--red);font-size:1rem;letter-spacing:0.02em}
-.nav-links{display:flex;gap:1.75rem;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:200}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(245,237,224,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--border)}
+.logo{font-family:'DM Serif Display',serif;color:var(--red);font-size:1.05rem;text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s}
 .nav-links a:hover{color:var(--red)}
-.nav-right{display:flex;align-items:center;gap:1rem}
-.nav-status{display:flex;align-items:center;gap:0.4rem;font-size:0.68rem;color:#5A9E4A;letter-spacing:0.06em}
-.pulse{width:7px;height:7px;border-radius:50%;background:#5A9E4A;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(90,158,74,0.4)}70%{box-shadow:0 0 0 6px rgba(90,158,74,0)}100%{box-shadow:0 0 0 0 rgba(90,158,74,0)}}
-.nav-btn{background:var(--red);color:var(--white);padding:0.45rem 1.1rem;font-size:0.72rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none;transition:background 0.2s}
-.nav-btn:hover{background:var(--red2)}
+.btn{display:inline-block;padding:.85rem 1.6rem;font-size:.74rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--red);transition:all .25s;background:var(--red);color:var(--white)}
+.btn:hover{background:var(--red2);border-color:var(--red2)}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn.ghost:hover{background:rgba(192,57,43,.07)}
+.btn.sm{padding:.55rem 1.1rem;font-size:.68rem}
+
+/* reveal helpers */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>span{display:block;transform:translateY(108%);transition:transform 1s var(--ease);transition-delay:var(--d,0s)}
+.in .mask>span,.mask.in>span{transform:none}
+
+.eyebrow{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:1rem}
+.h2{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.06;color:var(--text)}
+.lead{font-size:.92rem;line-height:1.85;color:var(--muted);font-weight:300;max-width:540px}
+.sec{padding:7rem var(--pad)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:3.5rem}
+.arrows{display:flex;gap:.6rem}
+.arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--red);background:transparent;color:var(--red);font-size:1.1rem;transition:all .25s;display:flex;align-items:center;justify-content:center}
+.arrow:hover{background:var(--red);color:var(--white)}
 
 /* HERO */
-.hero{min-height:100vh;background:var(--nude2);display:grid;grid-template-columns:1fr 400px;align-items:center;padding:9rem 5rem 5rem;gap:5rem;position:relative;overflow:hidden}
-.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(192,57,43,0.3),transparent)}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:0.6rem;border:1px solid rgba(192,57,43,0.3);color:var(--red);font-size:0.67rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.38rem 0.9rem;margin-bottom:1.75rem}
-.hero h1{font-family:'DM Serif Display',serif;font-size:3.4rem;color:var(--text);line-height:1.08;margin-bottom:1.25rem;max-width:560px}
-.hero h1 em{color:var(--red);font-style:normal}
-.hero-value{color:var(--muted);font-size:0.92rem;line-height:1.85;max-width:500px;margin-bottom:1.75rem;font-weight:300}
-.hero-proof{margin-bottom:2.25rem;padding:1rem 1.25rem;background:rgba(192,57,43,0.06);border-left:2px solid var(--red)}
-.hero-proof-text{font-size:0.78rem;color:var(--muted);line-height:1.6;font-weight:300}
-.hero-proof-text strong{color:var(--text);font-weight:500}
-.hero-ctas{display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;margin-bottom:3rem}
-.btn-red{background:var(--red);color:var(--white);padding:0.9rem 1.75rem;font-size:0.8rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all 0.2s}
-.btn-red:hover{background:var(--red2)}
-.btn-outline{border:1px solid rgba(192,57,43,0.4);color:var(--red);padding:0.9rem 1.75rem;font-size:0.8rem;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all 0.2s}
-.btn-outline:hover{background:rgba(192,57,43,0.06)}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border)}
-.stat{padding:1.25rem 1rem;border-right:1px solid var(--border);background:rgba(255,255,255,0.5)}
+.hero{min-height:100vh;background:var(--nude2);padding:7.5rem var(--pad) 4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:3rem;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-14%;top:-22%;width:760px;height:760px;border-radius:50%;border:1px solid var(--border);pointer-events:none}
+.hero::after{content:'';position:absolute;right:-6%;top:-8%;width:520px;height:520px;border-radius:50%;border:1px solid var(--border);pointer-events:none}
+.pulse{width:7px;height:7px;border-radius:50%;background:#5A9E4A;display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(90,158,74,.45)}70%{box-shadow:0 0 0 7px rgba(90,158,74,0)}100%{box-shadow:0 0 0 0 rgba(90,158,74,0)}}
+.hero-tag{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(192,57,43,.3);color:var(--red);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;padding:.4rem .9rem;margin-bottom:2rem}
+.slides-text{display:grid}
+.st{grid-area:1/1;visibility:hidden;transition:visibility 0s .9s}
+.st.active,.st.leaving{visibility:visible}
+.st.active{transition-delay:0s}
+.slide-no{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;display:block;opacity:0;transition:opacity .6s .1s}
+.st.active .slide-no{opacity:1}
+.st h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.5rem,4.9vw,4.7rem);line-height:1.02;color:var(--text);margin-bottom:1.5rem}
+.st h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-right:.22em}
+.st h1 .w>span{display:inline-block;transform:translateY(112%);transition:transform .85s var(--ease)}
+.st.active h1 .w>span{transform:none;transition-delay:calc(var(--i)*75ms + 150ms)}
+.st.leaving h1 .w>span{transform:translateY(-112%);transition-delay:calc(var(--i)*30ms)}
+.st h1 em{font-style:normal;color:var(--red)}
+.st p{font-size:.95rem;line-height:1.8;color:var(--muted);font-weight:300;max-width:460px;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .8s var(--ease)}
+.st.active p{opacity:1;transform:none;transition-delay:.55s}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin:2rem 0 2.4rem}
+.ctrls{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.counter{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);min-width:4rem}
+.counter span{color:var(--light);font-size:.85rem}
+.segs{display:flex;gap:.45rem;flex:1;min-width:160px;max-width:260px}
+.seg{flex:1;height:18px;background:none;border:none;position:relative}
+.seg::before{content:'';position:absolute;left:0;right:0;top:8px;height:2px;background:var(--nude3)}
+.seg i{position:absolute;left:0;top:8px;height:2px;width:0;background:var(--red)}
+.seg.done i{width:100%}
+.seg.run i{animation:fill var(--dur,8s) linear forwards}
+@keyframes fill{to{width:100%}}
+.playbtn{background:none;border:none;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.playbtn:hover{color:var(--red)}
+
+/* laptop stage */
+.stage{position:relative;perspective:1700px;display:flex;justify-content:center;align-items:center;min-height:460px;padding:2rem 0}
+.laptop{position:relative;width:min(100%,640px);transform-style:preserve-3d;transform:rotateY(calc(-12deg + var(--ry,0deg))) rotateX(calc(5deg + var(--rx,0deg)));transition:transform .18s ease-out}
+.lid{background:var(--text);border-radius:14px 14px 4px 4px;padding:2.2% 2.2% 2.8%;box-shadow:0 34px 60px rgba(58,46,40,.28)}
+.screen{position:relative;aspect-ratio:16/10;background:var(--white);border-radius:5px;overflow:hidden}
+.base{height:15px;margin:0 -4.5%;background:linear-gradient(#EFE7DB,#D3C8B8);border-radius:0 0 20px 20px;position:relative;box-shadow:0 22px 34px rgba(58,46,40,.22)}
+.base::after{content:'';position:absolute;left:50%;top:0;width:16%;height:5px;transform:translateX(-50%);background:#C5B9A8;border-radius:0 0 8px 8px}
+.shadow{position:absolute;left:8%;right:8%;bottom:-18px;height:26px;background:radial-gradient(ellipse at center,rgba(58,46,40,.28),transparent 70%);filter:blur(6px)}
+.scr{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease);pointer-events:none}
+.scr.active{opacity:1}
+.scr-inner{position:absolute;top:0;left:0;width:640px;height:400px;transform-origin:0 0;transform:scale(var(--s,1));background:#fff}
+.sbar{height:34px;background:var(--nude2);display:flex;align-items:center;gap:6px;padding:0 12px;font-size:11px;border-bottom:1px solid var(--border)}
+.sbar i{width:9px;height:9px;border-radius:50%;background:var(--nude3)}
+.sbar i:first-child{background:var(--red)}
+.sbar b{margin-left:10px;font-weight:500;color:var(--text)}
+.sbar em{margin-left:auto;font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--light)}
+.sbody{padding:14px;height:366px;background:#fff;overflow:hidden}
+.anim{opacity:0;transform:translateY(9px);transition:opacity .5s,transform .6s var(--ease);transition-delay:.7s}
+.scr.active .anim{opacity:1;transform:none}
+.scr.active .anim:nth-child(1){transition-delay:.25s}
+.scr.active .anim:nth-child(2){transition-delay:.33s}
+.scr.active .anim:nth-child(3){transition-delay:.41s}
+.scr.active .anim:nth-child(4){transition-delay:.49s}
+.scr.active .anim:nth-child(5){transition-delay:.57s}
+.scr.active .anim:nth-child(6){transition-delay:.65s}
+.scr.active .anim:nth-child(7){transition-delay:.73s}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.col h6{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500;display:flex;justify-content:space-between}
+.tk{background:var(--nude);border:1px solid var(--border);border-radius:6px;padding:9px 10px;font-size:11px;margin-bottom:8px;line-height:1.35}
+.tk small{display:block;margin-top:4px;font-size:9px;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.tk.done{opacity:.65;text-decoration:line-through}
+.tbl{font-size:11px}
+.tr{display:grid;grid-template-columns:1.1fr 1.1fr 1fr .8fr .9fr;padding:9px 6px;border-bottom:1px solid var(--nude2);align-items:center}
+.tr.th{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--light)}
+.chip{display:inline-block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:20px;width:max-content}
+.chip.ok{background:var(--nude3);color:var(--text)}
+.chip.due{border:1px solid var(--red);color:var(--red)}
+.chip.late{background:var(--red);color:#fff}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pipe .tk{margin-bottom:8px}
+.pipe .tk b{font-weight:500;display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--nude);border:1px solid var(--border);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--red)}
+.kpi span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chart{display:flex;align-items:flex-end;gap:12px;height:170px;padding:6px 6px 0;border-bottom:1px solid var(--nude3)}
+.bar{flex:1;background:var(--nude3);border-radius:3px 3px 0 0;height:0;transition:height 1s var(--ease);transition-delay:.6s}
+.bar.hi{background:var(--red)}
+.scr.active .bar{height:var(--h)}
+.stage-cap{position:absolute;bottom:-2px;left:0;right:0;text-align:center;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--light)}
+
+/* floating cards */
+.fg{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s}
+.fg.active{opacity:1}
+.fl{position:absolute;transform:translate3d(calc(var(--px,0)*var(--dp,1)*1px),calc(var(--py,0)*var(--dp,1)*1px),0);transition:transform .25s ease-out;z-index:5}
+.fl-e{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.fg.active .fl-e{opacity:1;transform:none;transition-delay:.55s}
+.fg.active .fl:nth-child(2) .fl-e{transition-delay:.75s}
+.fl-i{background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 32px rgba(58,46,40,.16);padding:.65rem .85rem;font-size:.7rem;line-height:1.4;color:var(--text);animation:bob 6s ease-in-out infinite}
+.fl:nth-child(2) .fl-i{animation-delay:-3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.fl-i small{display:block;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:.2rem}
+.fl-i b{font-weight:500}
+.spark{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:.35rem}
+.spark i{width:6px;background:var(--red);border-radius:1px}
+.spark i:nth-child(odd){background:var(--nude3)}
+
+/* stats strip */
+.strip{background:var(--red);color:var(--nude);padding:2.4rem var(--pad);display:grid;grid-template-columns:repeat(5,1fr)}
+.stat{padding:0 1.2rem;border-right:1px solid rgba(245,237,224,.25);text-align:left}
 .stat:last-child{border-right:none}
-.stat-num{font-family:'DM Serif Display',serif;font-size:1.9rem;color:var(--red);line-height:1;display:block}
-.stat-label{font-size:0.62rem;color:var(--light);letter-spacing:0.09em;text-transform:uppercase;margin-top:0.2rem;display:block}
+.stat b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:2.3rem;line-height:1}
+.stat span{display:block;margin-top:.5rem;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8;line-height:1.4}
 
-/* HERO CARD */
-.hero-card{background:var(--white);border:1px solid var(--border);padding:2rem;position:relative;box-shadow:0 4px 24px rgba(192,57,43,0.07)}
-.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
-.hero-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid rgba(192,57,43,0.25);margin-bottom:1.25rem}
-.hc-name{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);margin-bottom:0.18rem}
-.hc-title{font-size:0.68rem;color:var(--red);letter-spacing:0.09em;text-transform:uppercase;margin-bottom:0.3rem}
-.hc-niche{font-size:0.73rem;color:var(--muted);font-weight:300;margin-bottom:1.25rem}
-.hc-divider{height:1px;background:var(--border);margin-bottom:1.25rem}
-.hc-label{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--light);margin-bottom:0.6rem}
-.hc-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:1.25rem}
-.hc-tag{background:rgba(192,57,43,0.05);border:1px solid rgba(192,57,43,0.15);color:var(--muted);font-size:0.64rem;padding:0.22rem 0.55rem}
-.hc-avail{display:flex;align-items:center;gap:0.5rem;padding-top:1rem;border-top:1px solid var(--border)}
-.hc-avail-text{font-size:0.7rem;color:var(--muted)}
+/* services horizontal */
+.services{background:var(--nude);padding-left:0;padding-right:0}
+.services .sec-head{padding:0 var(--pad)}
+.hscroll{display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 1rem;scrollbar-width:none;cursor:grab}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.hscroll>*{scroll-snap-align:start;flex:0 0 auto}
+.hprog{height:2px;background:var(--nude3);margin:1.5rem var(--pad) 0;position:relative}
+.hprog span{position:absolute;left:0;top:0;height:2px;width:20%;background:var(--red);transition:width .2s}
+.svc{width:clamp(300px,78vw,520px);background:var(--white);border:1px solid var(--border);padding:0;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(58,46,40,.12)}
+.svc-vis{background:var(--nude2);height:190px;padding:1.4rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.svc-body{padding:2rem 2rem 2.2rem;display:flex;flex-direction:column;flex:1}
+.svc-no{font-family:'DM Serif Display',serif;font-size:3rem;line-height:1;color:rgba(192,57,43,.2);margin-bottom:.6rem}
+.svc h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.55rem;line-height:1.15;margin-bottom:.8rem}
+.svc p{font-size:.84rem;line-height:1.75;color:var(--muted);font-weight:300}
+.svc ul{list-style:none;margin:1.3rem 0;padding-top:1.3rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.45rem}
+.svc li{font-size:.78rem;color:var(--muted);display:flex;gap:.6rem}
+.svc li::before{content:'→';color:var(--red)}
+.svc .res{margin-top:auto;font-size:.72rem;letter-spacing:.04em;color:var(--red);font-weight:500}
+.mv-row{display:flex;align-items:center;gap:.6rem;background:var(--white);border:1px solid var(--border);border-radius:6px;padding:.5rem .7rem;font-size:.68rem;margin-bottom:.5rem}
+.mv-row i{flex:1;height:5px;border-radius:3px;background:var(--nude3);position:relative;overflow:hidden}
+.mv-row i::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--red);border-radius:3px}
+.mv-row .chip{margin-left:auto}
+.mv-check{width:13px;height:13px;border:1.5px solid var(--red);border-radius:3px;flex-shrink:0;position:relative}
+.mv-check.on{background:var(--red)}
 
-/* PROOF BAR */
-.proof-bar{background:var(--nude3);border-bottom:1px solid var(--border);padding:1.5rem 5rem;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center}
-.proof-item{text-align:center}
-.proof-num{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--red);display:block;line-height:1}
-.proof-label{font-size:0.62rem;color:var(--muted);letter-spacing:0.09em;text-transform:uppercase;margin-top:0.15rem;display:block}
-.proof-divider{width:1px;height:32px;background:var(--border)}
+/* case showcase */
+.cases{background:var(--nude2)}
+.cases-wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:3rem}
+.case-list{display:flex;flex-direction:column;gap:.6rem}
+.case-tab{text-align:left;background:transparent;border:1px solid var(--border);padding:1.1rem 1.2rem;transition:all .3s;color:var(--text);display:flex;gap:1rem;align-items:flex-start}
+.case-tab b{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.3rem;color:rgba(192,57,43,.35);transition:color .3s}
+.case-tab span{font-size:.82rem;line-height:1.45}
+.case-tab small{display:block;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.case-tab:hover{background:rgba(255,255,255,.5)}
+.case-tab.active{background:var(--red);border-color:var(--red);color:var(--white)}
+.case-tab.active b{color:rgba(255,255,255,.6)}
+.case-tab.active small{color:rgba(255,255,255,.75)}
+.case-panel{background:var(--white);border:1px solid var(--border);padding:2.8rem;min-height:520px;position:relative}
+.case{display:none}
+.case.active{display:block;animation:caseIn .7s var(--ease)}
+@keyframes caseIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.case-tags{display:flex;gap:.5rem;margin-bottom:1.2rem}
+.tag{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:1px solid var(--border);padding:.2rem .55rem}
+.case h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.15;margin-bottom:2rem}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.8rem}
+.flow div small{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--light);display:block;margin-bottom:.45rem}
+.flow div p{font-size:.84rem;line-height:1.75;color:var(--muted);font-weight:300}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:2rem}
+.tool{font-size:.66rem;border:1px solid var(--border);background:rgba(192,57,43,.05);color:var(--red);padding:.25rem .6rem}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);padding-top:1.8rem;gap:1rem}
+.metric b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:2.6rem;line-height:1;color:var(--red)}
+.metric span{display:block;margin-top:.5rem;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
-/* SHARED */
-.section-eyebrow{font-size:0.67rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:0.75rem}
-.section-heading{font-family:'DM Serif Display',serif;font-size:2.5rem;line-height:1.12;margin-bottom:0.9rem;color:var(--text)}
-.section-body{color:var(--muted);font-size:0.87rem;line-height:1.78;font-weight:300;max-width:560px}
+/* process */
+.process{background:var(--nude)}
+.ptrack{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin-top:4rem}
+.ptrack::before{content:'';position:absolute;top:34px;left:6%;right:6%;height:1px;background:var(--border)}
+.pline{position:absolute;top:34px;left:6%;height:1px;width:0;background:var(--red);transition:width 2.2s var(--ease);max-width:88%}
+.ptrack.in .pline{width:88%}
+.pstep{padding:0 1rem;text-align:center;position:relative}
+.pnode{width:68px;height:68px;border-radius:50%;background:var(--nude);border:1px solid var(--red);color:var(--red);font-family:'DM Serif Display',serif;font-size:1.3rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.4rem;transition:all .4s}
+.pstep:hover .pnode{background:var(--red);color:var(--white);transform:scale(1.08)}
+.pstep h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.1rem;margin-bottom:.5rem}
+.pstep p{font-size:.76rem;line-height:1.7;color:var(--muted);font-weight:300}
 
-/* ABOUT */
-.about{background:var(--nude);padding:6rem 5rem}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3.5rem}
-.about-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
-.about-body p{font-size:0.87rem;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:1rem}
-.about-body p strong{color:var(--text);font-weight:500}
-.pillars{display:flex;flex-direction:column;gap:1.25rem;margin-top:2rem}
-.pillar{display:grid;grid-template-columns:36px 1fr;gap:1rem;align-items:start}
-.pillar-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--red);font-size:0.85rem;flex-shrink:0;margin-top:2px;font-family:'DM Serif Display',serif}
-.pillar h4{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.18rem}
-.pillar p{font-size:0.78rem;color:var(--muted);line-height:1.65;font-weight:300}
+/* about */
+.about{background:var(--nude3)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:center}
+.about-grid p{font-size:.9rem;line-height:1.85;color:var(--muted);font-weight:300;margin-bottom:1rem;max-width:560px}
+.about-grid p strong{color:var(--text);font-weight:500}
+.pillars{margin-top:2rem;display:flex;flex-direction:column;gap:1.3rem;max-width:560px}
+.pillar{display:grid;grid-template-columns:40px 1fr;gap:1rem}
+.pillar i{width:40px;height:40px;border:1px solid var(--red);color:var(--red);font-family:'DM Serif Display',serif;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.pillar h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.05rem;margin-bottom:.2rem}
+.pillar span{font-size:.8rem;line-height:1.65;color:var(--muted);font-weight:300}
+.about-vis{position:relative;height:560px}
+.about-back{position:absolute;left:12%;right:2%;top:6%;bottom:0;background:var(--nude);border:1px solid var(--border);transform:rotate(3deg)}
+.about-back2{position:absolute;left:4%;right:10%;top:12%;bottom:5%;border:1px solid var(--red);transform:rotate(-2.5deg)}
+.about-vis img{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%);max-width:none;z-index:2}
+.chipf{position:absolute;z-index:4;background:var(--white);border:1px solid var(--border);box-shadow:0 14px 28px rgba(58,46,40,.14);padding:.65rem .9rem;font-size:.7rem;line-height:1.4;animation:bob 6s ease-in-out infinite}
+.chipf small{display:block;color:var(--red);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase}
+.chipf.c1{top:10%;left:-4%}
+.chipf.c2{top:46%;right:-3%;animation-delay:-2s}
+.chipf.c3{bottom:8%;left:-2%;animation-delay:-4s}
 
-/* SERVICES */
-.services{background:var(--nude2);padding:6rem 5rem}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:4rem;border:1px solid var(--border)}
-.svc{padding:2.25rem;border-right:1px solid var(--border);transition:background 0.25s;background:var(--white)}
-.svc:last-child{border-right:none}
-.svc:hover{background:var(--nude)}
-.svc-num{font-family:'DM Serif Display',serif;font-size:1.8rem;color:rgba(192,57,43,0.18);line-height:1;margin-bottom:1rem}
-.svc h3{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--text);margin-bottom:0.6rem}
-.svc p{font-size:0.8rem;color:var(--muted);line-height:1.72;font-weight:300}
-.svc-deliverables{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.3rem}
-.svc-del{font-size:0.72rem;color:var(--muted);display:flex;align-items:center;gap:0.5rem}
-.svc-del::before{content:'→';color:var(--red);flex-shrink:0}
-.svc-outcome{margin-top:1rem;font-size:0.72rem;color:var(--red);font-weight:500}
+/* experience */
+.exp{background:var(--nude)}
+.exp-item{display:grid;grid-template-columns:200px 1fr;gap:3rem;padding:2.6rem 0;border-top:1px solid var(--border)}
+.exp-item:last-child{border-bottom:1px solid var(--border)}
+.exp-per{font-size:.74rem;color:var(--muted);line-height:1.6}
+.exp-per span{display:block;margin-top:.4rem;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.exp-item h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.5rem;margin-bottom:.25rem}
+.exp-co{font-size:.74rem;letter-spacing:.04em;color:var(--red);margin-bottom:.9rem}
+.exp-item>div>p{font-size:.84rem;line-height:1.75;color:var(--muted);font-weight:300;max-width:680px;margin-bottom:1rem}
+.exp-item ul{list-style:none;display:grid;gap:.4rem}
+.exp-item li{font-size:.8rem;color:var(--muted);display:flex;gap:.6rem;line-height:1.55}
+.exp-item li::before{content:'→';color:var(--red)}
+.exp-item li strong{color:var(--text);font-weight:500}
 
-/* RESULTS */
-.results{background:var(--nude3);padding:6rem 5rem}
-.results-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:4rem}
-.rcard{background:var(--white);border:1px solid var(--border);padding:2.25rem;transition:all 0.25s;box-shadow:0 2px 12px rgba(192,57,43,0.05)}
-.rcard:hover{border-color:rgba(192,57,43,0.35);box-shadow:0 4px 20px rgba(192,57,43,0.1)}
-.rcard-tags{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1rem}
-.rcard-tag{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);border:1px solid var(--border);padding:0.18rem 0.5rem}
-.rcard h3{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--text);margin-bottom:1rem;line-height:1.3}
-.rcard-section{margin-bottom:0.75rem}
-.rcard-section-label{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--light);margin-bottom:0.3rem;display:block}
-.rcard-text{font-size:0.77rem;color:var(--muted);line-height:1.65;font-weight:300}
-.rcard-tools{display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.75rem 0}
-.rtool{font-size:0.62rem;background:rgba(192,57,43,0.05);border:1px solid var(--border);color:var(--red);padding:0.18rem 0.45rem}
-.rcard-metrics{display:flex;gap:1.25rem;flex-wrap:wrap;padding-top:1.25rem;border-top:1px solid var(--border);margin-top:0.75rem}
-.metric{text-align:center}
-.metric-num{font-family:'DM Serif Display',serif;font-size:1.55rem;color:var(--red);display:block;line-height:1}
-.metric-label{font-size:0.58rem;color:var(--light);letter-spacing:0.07em;text-transform:uppercase;margin-top:0.18rem;display:block}
+/* certs */
+.certs{background:var(--nude2);padding-left:0;padding-right:0}
+.certs .sec-head{padding:0 var(--pad)}
+.cert{width:clamp(250px,70vw,300px);background:var(--white);border:1px solid var(--border);padding:1.8rem;transition:transform .4s var(--ease),border-color .3s}
+.cert:hover{transform:translateY(-6px);border-color:var(--red)}
+.cert small{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);border:1px solid var(--border);padding:.2rem .5rem;display:inline-block;margin-bottom:1rem}
+.cert h4{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.15rem;line-height:1.25;margin-bottom:.5rem}
+.cert span{display:block;font-size:.72rem;color:var(--muted);line-height:1.5}
+.cert em{display:block;margin-top:.7rem;font-style:normal;font-size:.68rem;color:var(--red);font-weight:500}
 
-/* MID CTA */
-.midcta{background:var(--red);padding:4.5rem 5rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3rem}
-.midcta h2{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--white);margin-bottom:0.5rem}
-.midcta p{color:rgba(255,255,255,0.75);font-size:0.87rem;font-weight:300}
-.btn-nude{background:var(--nude);color:var(--red);padding:1rem 2rem;font-size:0.8rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;display:inline-block;white-space:nowrap;transition:all 0.2s}
-.btn-nude:hover{background:var(--white)}
+/* testimonials */
+.testi{background:var(--nude)}
+.tcar{position:relative;max-width:920px;margin:0 auto}
+.tslides{display:grid}
+.ts{grid-area:1/1;opacity:0;transform:translateX(40px);visibility:hidden;transition:opacity .7s var(--ease),transform .8s var(--ease),visibility 0s .8s}
+.ts.active{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.ts blockquote{font-family:'DM Serif Display',serif;font-size:clamp(1.25rem,2.3vw,1.8rem);line-height:1.5;color:var(--text);position:relative;padding-top:3.2rem}
+.ts blockquote::before{content:'\201C';position:absolute;top:-1.2rem;left:-.4rem;font-size:7rem;color:var(--red);opacity:.2;line-height:1}
+.ts-by{display:flex;align-items:center;gap:1rem;margin-top:2rem}
+.ts-av{width:46px;height:46px;border-radius:50%;background:var(--red);color:var(--white);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif}
+.ts-by b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:1rem}
+.ts-by span{font-size:.72rem;color:var(--muted)}
+.tnav{display:flex;align-items:center;justify-content:space-between;margin-top:3rem}
+.dots{display:flex;gap:.5rem}
+.dots button{width:30px;height:2px;border:none;background:var(--nude3);transition:background .3s}
+.dots button.on{background:var(--red)}
 
-/* TOOLS */
-.tools{background:var(--nude);padding:5rem 5rem}
-.tools-flex{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:2.5rem}
-.tool{background:var(--white);border:1px solid var(--border);padding:0.5rem 1rem;font-size:0.77rem;color:var(--text);display:flex;align-items:center;gap:0.45rem;transition:all 0.2s}
-.tool:hover{border-color:var(--red);color:var(--red)}
-.tool-dot{width:5px;height:5px;border-radius:50%;background:var(--red);flex-shrink:0}
+/* tools marquee */
+.marq{background:var(--nude2);padding:2.2rem 0;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.marq-track{display:flex;width:max-content;animation:marq 36s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq-track span{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--text);padding:0 2rem;white-space:nowrap;display:flex;align-items:center;gap:2rem}
+.marq-track span::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--red)}
+@keyframes marq{to{transform:translateX(-50%)}}
 
-/* EXPERIENCE */
-.experience{background:var(--nude2);padding:6rem 5rem}
-.exp-list{margin-top:4rem}
-.exp-item{display:grid;grid-template-columns:190px 1fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--border)}
-.exp-item:first-child{border-top:1px solid var(--border)}
-.exp-period{font-size:0.72rem;color:var(--muted);line-height:1.5}
-.exp-period span{display:block;margin-top:0.35rem;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--red)}
-.exp-role{font-family:'DM Serif Display',serif;font-size:1.18rem;color:var(--text);margin-bottom:0.2rem}
-.exp-company{font-size:0.75rem;color:var(--red);letter-spacing:0.04em;margin-bottom:0.75rem}
-.exp-summary{font-size:0.82rem;color:var(--muted);line-height:1.72;font-weight:300;margin-bottom:1rem}
-.exp-achievements{list-style:none;display:flex;flex-direction:column;gap:0.4rem}
-.exp-achievements li{font-size:0.78rem;color:var(--muted);display:flex;gap:0.5rem;line-height:1.55}
-.exp-achievements li::before{content:'→';color:var(--red);flex-shrink:0;margin-top:1px}
-.exp-achievements li strong{color:var(--text);font-weight:500}
+/* faq */
+.faq{background:var(--nude)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:5rem}
+.fq{border-top:1px solid var(--border)}
+.fq:last-child{border-bottom:1px solid var(--border)}
+.fq button{width:100%;background:none;border:none;text-align:left;padding:1.4rem 0;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--text)}
+.fq button i{font-style:normal;color:var(--red);font-size:1.4rem;transition:transform .4s var(--ease);flex-shrink:0}
+.fq.open button i{transform:rotate(45deg)}
+.fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.fq.open .fa{grid-template-rows:1fr}
+.fa>div{overflow:hidden}
+.fa p{font-size:.86rem;line-height:1.8;color:var(--muted);font-weight:300;padding-bottom:1.5rem;max-width:560px}
+.fa strong{color:var(--red);font-weight:500}
 
-/* CERTIFICATIONS */
-.certs{background:var(--nude3);padding:6rem 5rem}
-.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem}
-.cert{background:var(--white);border:1px solid var(--border);padding:1.75rem;transition:all 0.25s}
-.cert:hover{border-color:var(--red);box-shadow:0 2px 16px rgba(192,57,43,0.08)}
-.cert-cat{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);background:rgba(192,57,43,0.05);border:1px solid var(--border);padding:0.2rem 0.55rem;display:inline-block;margin-bottom:0.85rem}
-.cert-name{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.35rem;line-height:1.3}
-.cert-by{font-size:0.72rem;color:var(--muted);margin-bottom:0.2rem}
-.cert-date{font-size:0.68rem;color:var(--red);font-weight:500}
+/* contact */
+.contact{background:var(--red);color:var(--nude);padding:8rem var(--pad) 6rem;position:relative;overflow:hidden}
+.contact::before{content:'';position:absolute;right:-10%;top:-30%;width:700px;height:700px;border-radius:50%;border:1px solid rgba(245,237,224,.18)}
+.contact .eyebrow{color:rgba(245,237,224,.7)}
+.contact h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.6rem,6.4vw,6rem);line-height:1;margin-bottom:2rem;position:relative}
+.contact p.lead{color:rgba(245,237,224,.75);margin-bottom:2.6rem}
+.contact .btn{background:var(--nude);color:var(--red);border-color:var(--nude)}
+.contact .btn:hover{background:var(--white)}
+.contact .btn.ghost{background:transparent;color:var(--nude);border-color:rgba(245,237,224,.45)}
+.contact .btn.ghost:hover{background:rgba(245,237,224,.12)}
+.clinks{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.cinfo{font-size:.72rem;letter-spacing:.05em;color:rgba(245,237,224,.6);line-height:1.8}
+footer{background:var(--nude3);padding:1.8rem var(--pad);display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--border)}
+footer p{font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+footer b{font-family:'DM Serif Display',serif;font-weight:400;color:var(--red)}
 
-/* TESTIMONIALS */
-.testimonials{background:var(--nude);padding:6rem 5rem}
-.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:4rem}
-.tcard{background:var(--white);border:1px solid var(--border);padding:2.5rem;position:relative;overflow:hidden}
-.tcard::before{content:'\201C';font-family:'DM Serif Display',serif;font-size:6rem;color:var(--red);opacity:0.08;position:absolute;top:-0.5rem;left:1.25rem;line-height:1;pointer-events:none}
-.tcard-body{font-size:0.84rem;color:var(--muted);line-height:1.82;font-weight:300;font-style:italic;padding-top:1.5rem;margin-bottom:1.5rem}
-.tcard-footer{display:flex;align-items:center;gap:0.9rem;padding-top:1.25rem;border-top:1px solid var(--border)}
-.tcard-avatar{width:40px;height:40px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:0.9rem;color:var(--white);flex-shrink:0}
-.tcard-name{font-family:'DM Serif Display',serif;font-size:0.9rem;color:var(--text);line-height:1.2}
-.tcard-role{font-size:0.67rem;color:var(--muted);margin-top:0.12rem}
-
-/* CONTACT */
-.contact{background:var(--red);padding:7rem 5rem}
-.contact-wrap{max-width:680px;margin:0 auto;text-align:center}
-.contact-wrap .section-eyebrow{display:block;margin-bottom:1rem;color:rgba(255,255,255,0.65)}
-.contact-wrap .section-heading{color:var(--white);margin-bottom:1rem}
-.contact-desc{font-size:0.87rem;color:rgba(255,255,255,0.65);line-height:1.8;font-weight:300;max-width:480px;margin:0 auto 2.5rem}
-.contact-box{border:1px solid rgba(255,255,255,0.2);padding:3rem;background:rgba(255,255,255,0.06)}
-.contact-primary-btn{display:block;background:var(--nude);color:var(--red);padding:1.1rem 2rem;font-size:0.82rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;text-decoration:none;margin-bottom:1.5rem;transition:all 0.2s}
-.contact-primary-btn:hover{background:var(--white)}
-.contact-links-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.6rem;margin-bottom:2rem}
-.contact-link{display:block;border:1px solid rgba(255,255,255,0.25);color:var(--white);padding:0.8rem 1rem;font-size:0.72rem;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none;transition:all 0.2s}
-.contact-link:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.5)}
-.contact-details{font-size:0.68rem;color:rgba(255,255,255,0.4);letter-spacing:0.05em;line-height:1.8}
-
-/* FOOTER */
-footer{background:var(--nude3);padding:1.75rem 5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border)}
-.footer-copy{font-size:0.68rem;color:var(--muted);letter-spacing:0.04em}
-.footer-logo{font-family:'DM Serif Display',serif;color:var(--red);font-size:0.9rem}
-
-/* ANIMATIONS */
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.hero-eyebrow{animation:fadeUp 0.55s ease 0.05s both}
-.hero h1{animation:fadeUp 0.55s ease 0.15s both}
-.hero-value{animation:fadeUp 0.55s ease 0.22s both}
-.hero-proof{animation:fadeUp 0.55s ease 0.28s both}
-.hero-ctas{animation:fadeUp 0.55s ease 0.34s both}
-.hero-stats{animation:fadeUp 0.55s ease 0.42s both}
-.hero-card{animation:fadeUp 0.55s ease 0.2s both}
-
-/* MOBILE */
+/* responsive */
+@media(max-width:1100px){
+  .strip{grid-template-columns:repeat(3,1fr);row-gap:1.6rem}
+  .stat:nth-child(3){border-right:none}
+  .cases-wrap{grid-template-columns:1fr}
+  .case-list{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  .case-list::-webkit-scrollbar{display:none}
+  .case-tab{min-width:230px}
+  .ptrack{grid-template-columns:1fr;gap:2rem;margin-top:3rem}
+  .ptrack::before,.pline{display:none}
+  .pstep{display:grid;grid-template-columns:56px 1fr;gap:1.2rem;text-align:left;padding:0}
+  .pnode{width:56px;height:56px;margin:0;font-size:1.1rem}
+  .about-grid,.faq-grid{grid-template-columns:1fr;gap:3rem}
+}
 @media(max-width:960px){
-  nav{padding:0 1.5rem}
-  .nav-links,.nav-status{display:none}
-  .hero{grid-template-columns:1fr;padding:7rem 1.5rem 3.5rem}
-  .hero h1{font-size:2.1rem;max-width:100%}
-  .hero-ctas{justify-content:center}
-  .hero-stats{grid-template-columns:repeat(3,1fr)}
-  .hero-card{display:block;margin-top:2rem}
-  .hero-card .hc-name,.hero-card .hc-title,.hero-card .hc-niche{display:none}
-  .hero-photo{width:120px;height:120px;border-radius:50%;display:block;margin:0 auto 1rem}
-  .proof-bar{padding:1.25rem 1rem;display:table;width:100%;table-layout:fixed}
-  .proof-item{display:table-cell;text-align:center;vertical-align:middle;border-right:1px solid var(--border);padding:0.5rem 0.25rem}
-  .proof-item:last-child{border-right:none}
-  .proof-num{font-size:1rem}
-  .proof-label{font-size:0.5rem}
-  .about,.services,.tools,.experience,.testimonials{padding:4rem 1.5rem}
-  .results,.certs{padding:4rem 1.5rem}
-  .about-grid{grid-template-columns:1fr}
-  .about-photo{width:200px;max-width:200px;margin:2rem auto 0;display:block}
-  .services-grid{grid-template-columns:1fr}
-  .svc{border-right:none;border-bottom:1px solid var(--border)}
-  .svc:last-child{border-bottom:none}
-  .results-grid,.tgrid{grid-template-columns:1fr}
-  .certs-grid{grid-template-columns:1fr}
-  .midcta{grid-template-columns:1fr;padding:3rem 1.5rem;text-align:center}
-  .exp-item{grid-template-columns:1fr;gap:0.5rem}
-  .contact{padding:5rem 1.5rem}
-  .contact-box{padding:2rem 1.25rem}
-  .contact-links-grid{grid-template-columns:1fr}
-  .section-heading{font-size:1.9rem}
-  footer{padding:1.5rem;flex-direction:column;gap:0.5rem;text-align:center}
-  /* FAQ mobile fix */
-  section[id="faq"] > div{grid-template-columns:1fr !important}
+  :root{--pad:1.5rem}
+  nav .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:6.2rem var(--pad) 3rem;gap:1.5rem}
+  .st h1{font-size:clamp(2.2rem,9.5vw,3.2rem)}
+  .stage{min-height:auto;padding:1.5rem 0 2.5rem}
+  .laptop{transform:rotateY(-6deg) rotateX(3deg)}
+  .fl-i{font-size:.6rem;padding:.5rem .65rem}
+  .sec{padding:4.5rem var(--pad)}
+  .sec-head{flex-direction:column;align-items:flex-start;margin-bottom:2.5rem}
+  .services,.certs{padding-left:0;padding-right:0}
+  .exp-item{grid-template-columns:1fr;gap:.8rem}
+  .about-vis{height:440px}
+  .chipf.c1{left:0}.chipf.c2{right:0}.chipf.c3{left:0}
+  .case-panel{padding:1.6rem}
+  .flow,.metrics{grid-template-columns:1fr}
+  .metrics{gap:1.6rem}
+  .contact{padding:5rem var(--pad) 4rem}
+  footer{flex-direction:column;text-align:center}
+}
+@media(max-width:560px){
+  .strip{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2n){border-right:none}
+  .stat:nth-child(3){border-right:1px solid rgba(245,237,224,.25)}
+  .stat:last-child{grid-column:1/-1;border-right:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
+<div id="progress"></div>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Jimarey An Cariquitan</div>
+<nav id="nav">
+  <a href="#top" class="logo">Jimarey An Cariquitan</a>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
-    <li><a href="#results">Results</a></li>
+    <li><a href="#cases">Results</a></li>
     <li><a href="#process">Process</a></li>
-    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li>
     <li><a href="#faq">FAQ</a></li>
-    <li><a href="#contact">Contact</a></li>
   </ul>
-  <div class="nav-right">
-    <span class="nav-status"><span class="pulse"></span>Available for hire</span>
-    <a href="https://calendly.com/jimareyc/30min?month=2026-05" target="_blank" class="nav-btn">Work With Me</a>
-  </div>
+  <a class="btn sm" href="https://calendly.com/jimareyc/30min?month=2026-05" target="_blank" rel="noopener">Book a call</a>
 </nav>
 
 <!-- HERO -->
-<section class="hero">
-  <div>
-    <div class="hero-eyebrow"><span class="pulse"></span>Operations & Finance Support · El Salvador City, Misamis Oriental</div>
-    <h1>The Operational Backbone<br>Your Business <em>Actually Needs</em></h1>
-    <p class="hero-value">I help construction and service businesses eliminate operational chaos — through reliable AR monitoring, sales pipeline management, invoicing, and administrative systems that keep your business running without you micromanaging every detail.</p>
-    <div class="hero-proof">
-      <div class="hero-proof-text"><strong>5+ years inside real business operations</strong> — not a VA who learned from a course. I've managed ₱2.8M monthly sales pipelines, recovered ₱800K in outstanding receivables, and built systems teams actually use.</div>
-    </div>
-    <div class="hero-ctas">
-      <a href="https://calendly.com/jimareyc/30min?month=2026-05" target="_blank" class="btn-red">Book a Free Discovery Call</a>
-      <a href="#results" class="btn-outline">See My Results →</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Years in Ops</span></div>
-      <div class="stat"><span class="stat-num">₱1.5M+</span><span class="stat-label">Projects Won</span></div>
-      <div class="stat"><span class="stat-num">+30%</span><span class="stat-label">Closing Rate</span></div>
-    </div>
-  </div>
-  <div class="hero-card">
-    <img src="https://i.imgur.com/qVpveCE.png" alt="Jimarey An Cariquitan" class="hero-photo">
-    <div class="hc-name">Jimarey An Cariquitan</div>
-    <div class="hc-title">Operations & Finance Support</div>
-    <div class="hc-niche">Construction & Service Businesses · Philippines</div>
-    <div class="hc-divider"></div>
-    <div class="hc-label">Core Competencies</div>
-    <div class="hc-tags">
-      <span class="hc-tag">AR Monitoring</span><span class="hc-tag">Invoicing</span>
-      <span class="hc-tag">Sales Pipeline</span><span class="hc-tag">CRM Management</span>
-      <span class="hc-tag">Admin Support</span><span class="hc-tag">Reporting</span>
-    </div>
-    <div class="hc-divider"></div>
-    <div class="hc-label">Tools</div>
-    <div class="hc-tags">
-      <span class="hc-tag">QuickBooks</span><span class="hc-tag">Excel</span>
-      <span class="hc-tag">Google Workspace</span><span class="hc-tag">Monday.com</span>
-      <span class="hc-tag">Trello</span><span class="hc-tag">Notion</span>
-    </div>
-    <div class="hc-avail"><span class="pulse"></span><span class="hc-avail-text">Open to new clients · Remote & Local</span></div>
-  </div>
-</section>
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <div class="hero-tag"><span class="pulse"></span>Operations & Finance Support · El Salvador City, Misamis Oriental</div>
 
-<!-- PROOF BAR -->
-<div class="proof-bar">
-  <div class="proof-item"><span class="proof-num">₱2.8M</span><span class="proof-label">Monthly Pipeline</span></div>
-  <div class="proof-item"><span class="proof-num">₱800K</span><span class="proof-label">AR Recovered Q1</span></div>
-  <div class="proof-item"><span class="proof-num">+30%</span><span class="proof-label">Closing Rate</span></div>
-  <div class="proof-item"><span class="proof-num">2×</span><span class="proof-label">Faster Response</span></div>
-  <div class="proof-item"><span class="proof-num">99%</span><span class="proof-label">Inventory Accuracy</span></div>
+    <div class="slides-text" id="slidesText">
+      <div class="st active" data-i="0">
+        <span class="slide-no">01 · Operations Support</span>
+        <h1 data-split>Keeping Daily Operations in Order.</h1>
+        <p>Task tracking, documentation, and coordination so your team always knows what comes next.</p>
+      </div>
+      <div class="st" data-i="1">
+        <span class="slide-no">02 · Accounting Support</span>
+        <h1 data-split>Accuracy Behind Every Transaction.</h1>
+        <p>Invoicing, AR monitoring, and record keeping that keep your numbers clean and current.</p>
+      </div>
+      <div class="st" data-i="2">
+        <span class="slide-no">03 · Client & Lead Management</span>
+        <h1 data-split>Every Lead. Every Follow-Up. Accounted For.</h1>
+        <p>Lead tracking and follow-up systems so no inquiry slips through the cracks.</p>
+      </div>
+      <div class="st" data-i="3">
+        <span class="slide-no">04 · Reporting & Organization</span>
+        <h1 data-split>Turning Information Into Visibility.</h1>
+        <p>Clear reports and organized records so you can see exactly where the business stands.</p>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn" href="https://calendly.com/jimareyc/30min?month=2026-05" target="_blank" rel="noopener">Book a Free Discovery Call</a>
+      <a class="btn ghost" href="#cases">See the results</a>
+    </div>
+
+    <div class="ctrls">
+      <button class="arrow" id="hPrev" aria-label="Previous slide">&larr;</button>
+      <button class="arrow" id="hNext" aria-label="Next slide">&rarr;</button>
+      <div class="counter" id="counter">01 <span>/ 04</span></div>
+      <div class="segs" id="segs">
+        <button class="seg" aria-label="Slide 1"><i></i></button>
+        <button class="seg" aria-label="Slide 2"><i></i></button>
+        <button class="seg" aria-label="Slide 3"><i></i></button>
+        <button class="seg" aria-label="Slide 4"><i></i></button>
+      </div>
+      <button class="playbtn" id="playBtn">Pause</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div style="position:relative;width:min(100%,640px)">
+      <div class="laptop" id="laptop">
+        <div class="lid">
+          <div class="screen" id="screen">
+
+            <!-- screen 1 -->
+            <div class="scr active"><div class="scr-inner">
+              <div class="sbar"><i></i><i></i><i></i><b>Operations Board</b><em>Sample view</em></div>
+              <div class="sbody"><div class="board">
+                <div class="col"><h6>To do <u style="text-decoration:none">3</u></h6>
+                  <div class="tk anim">Prepare weekly sales report<small>Reporting</small></div>
+                  <div class="tk anim">Update client contract file<small>Documentation</small></div>
+                  <div class="tk anim">Confirm Friday site schedule<small>Coordination</small></div></div>
+                <div class="col"><h6>In progress <u style="text-decoration:none">2</u></h6>
+                  <div class="tk anim">Follow up on open quotations<small>Sales ops</small></div>
+                  <div class="tk anim">Reconcile shipment log<small>Inventory</small></div></div>
+                <div class="col"><h6>Done <u style="text-decoration:none">4</u></h6>
+                  <div class="tk done anim">Send invoice batch<small>Finance</small></div>
+                  <div class="tk done anim">Organize shared drive<small>Admin</small></div>
+                  <div class="tk done anim">Weekly team update<small>Comms</small></div></div>
+              </div></div>
+            </div></div>
+
+            <!-- screen 2 -->
+            <div class="scr"><div class="scr-inner">
+              <div class="sbar"><i></i><i></i><i></i><b>Invoice & AR Tracker</b><em>Sample view</em></div>
+              <div class="sbody"><div class="tbl">
+                <div class="tr th anim"><span>Invoice</span><span>Client</span><span>Amount</span><span>Due</span><span>Status</span></div>
+                <div class="tr anim"><span>INV-1042</span><span>Client A</span><span>₱120,000</span><span>Jun 12</span><span class="chip ok">Paid</span></div>
+                <div class="tr anim"><span>INV-1043</span><span>Client B</span><span>₱85,500</span><span>Jun 18</span><span class="chip due">Due soon</span></div>
+                <div class="tr anim"><span>INV-1044</span><span>Client C</span><span>₱210,000</span><span>Jun 02</span><span class="chip late">Overdue</span></div>
+                <div class="tr anim"><span>INV-1045</span><span>Client D</span><span>₱64,250</span><span>Jun 25</span><span class="chip due">Due soon</span></div>
+                <div class="tr anim"><span>INV-1046</span><span>Client E</span><span>₱152,800</span><span>Jun 09</span><span class="chip ok">Paid</span></div>
+              </div></div>
+            </div></div>
+
+            <!-- screen 3 -->
+            <div class="scr"><div class="scr-inner">
+              <div class="sbar"><i></i><i></i><i></i><b>Lead Pipeline</b><em>Sample view</em></div>
+              <div class="sbody"><div class="pipe">
+                <div class="col"><h6>New</h6>
+                  <div class="tk anim"><b>Roofing inquiry</b>Via Facebook<small>Reply today</small></div>
+                  <div class="tk anim"><b>Steel supply</b>Via email<small>Reply today</small></div></div>
+                <div class="col"><h6>Contacted</h6>
+                  <div class="tk anim"><b>Warehouse build</b>Call booked<small>Fri 10:00</small></div>
+                  <div class="tk anim"><b>Fence materials</b>Awaiting specs<small>Follow up</small></div></div>
+                <div class="col"><h6>Quote sent</h6>
+                  <div class="tk anim"><b>Roof replacement</b>Sent Mon<small>Follow up Thu</small></div></div>
+                <div class="col"><h6>Won</h6>
+                  <div class="tk anim"><b>Factory roofing</b>Contract signed<small>Onboarding</small></div></div>
+              </div></div>
+            </div></div>
+
+            <!-- screen 4 -->
+            <div class="scr"><div class="scr-inner">
+              <div class="sbar"><i></i><i></i><i></i><b>Weekly Report</b><em>Sample view</em></div>
+              <div class="sbody">
+                <div class="kpis">
+                  <div class="kpi anim"><b>24</b><span>Invoices sent</span></div>
+                  <div class="kpi anim"><b>91%</b><span>Collected</span></div>
+                  <div class="kpi anim"><b>6</b><span>Open follow-ups</span></div>
+                </div>
+                <div class="chart anim">
+                  <div class="bar" style="--h:38%"></div><div class="bar" style="--h:52%"></div><div class="bar" style="--h:44%"></div><div class="bar" style="--h:63%"></div>
+                  <div class="bar" style="--h:58%"></div><div class="bar" style="--h:74%"></div><div class="bar" style="--h:69%"></div><div class="bar hi" style="--h:88%"></div>
+                </div>
+              </div>
+            </div></div>
+
+          </div>
+        </div>
+        <div class="base"></div>
+        <div class="shadow"></div>
+      </div>
+
+      <!-- floating compositions -->
+      <div class="fg active" data-i="0">
+        <div class="fl" style="top:-6%;right:-6%;--dp:16"><div class="fl-e"><div class="fl-i"><small>Calendar</small><b>Tue 9:00</b><br>Weekly ops review</div></div></div>
+        <div class="fl" style="bottom:2%;left:-8%;--dp:-12"><div class="fl-e"><div class="fl-i"><small>Checklist</small><b>8 of 10 tasks done</b></div></div></div>
+      </div>
+      <div class="fg" data-i="1">
+        <div class="fl" style="top:-6%;left:-6%;--dp:-14"><div class="fl-e"><div class="fl-i"><small>Invoice</small><b>INV-1042</b><br>Marked as paid</div></div></div>
+        <div class="fl" style="bottom:0;right:-7%;--dp:14"><div class="fl-e"><div class="fl-i"><small>AR aging</small><b>Overdue reviewed</b><div class="spark"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:80%"></i><i style="height:60%"></i></div></div></div></div>
+      </div>
+      <div class="fg" data-i="2">
+        <div class="fl" style="top:-4%;right:-6%;--dp:15"><div class="fl-e"><div class="fl-i"><small>Reminder</small><b>3 follow-ups due today</b></div></div></div>
+        <div class="fl" style="bottom:3%;left:-8%;--dp:-13"><div class="fl-e"><div class="fl-i"><small>Pipeline</small><b>Quote sent</b><br>Awaiting reply</div></div></div>
+      </div>
+      <div class="fg" data-i="3">
+        <div class="fl" style="top:-5%;left:-6%;--dp:-14"><div class="fl-e"><div class="fl-i"><small>Report</small><b>Weekly summary ready</b></div></div></div>
+        <div class="fl" style="bottom:1%;right:-6%;--dp:13"><div class="fl-e"><div class="fl-i"><small>Trend</small><b>Collections rising</b><div class="spark"><i style="height:25%"></i><i style="height:40%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:92%"></i></div></div></div></div>
+      </div>
+      <div class="stage-cap" style="position:static;margin-top:2.2rem">Illustrative sample views. Not client data.</div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="strip" id="strip">
+  <div class="stat rv"><b data-count data-pre="₱" data-to="2.8" data-dec="1" data-suf="M">₱2.8M</b><span>Monthly sales pipeline managed</span></div>
+  <div class="stat rv" style="--d:.08s"><b data-count data-pre="₱" data-to="800" data-suf="K">₱800K</b><span>Overdue receivables recovered in Q1</span></div>
+  <div class="stat rv" style="--d:.16s"><b data-count data-pre="+" data-to="30" data-suf="%">+30%</b><span>Sales closing rate</span></div>
+  <div class="stat rv" style="--d:.24s"><b data-count data-to="2" data-suf="×">2×</b><span>Faster lead response</span></div>
+  <div class="stat rv" style="--d:.32s"><b data-count data-to="99" data-suf="%">99%</b><span>Inventory accuracy</span></div>
 </div>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-  <span class="section-eyebrow">About Me</span>
-  <div class="about-grid">
-    <div>
-      <h2 class="section-heading">I'm Not a VA.<br>I'm an Operations Professional.</h2>
-      <div class="about-body">
-        <p>My name is <strong>Jimarey An Cariquitan</strong>. I'm an El Salvador City-based Operations & Finance Support Specialist with 5+ years of experience working inside the daily operations of construction and service businesses.</p>
-        <p>I've managed ₱2.8M monthly sales pipelines, chased down overdue payments, prepared contracts, organized documentation systems, and stepped in to manage teams when needed.</p>
-        <p>I'm not here to do basic tasks. I'm here to <strong>own processes, improve systems, and make your operations measurably better.</strong></p>
-      </div>
-      <div class="pillars">
-        <div class="pillar"><div class="pillar-icon">I</div><div><h4>I take ownership</h4><p>I identify gaps, build solutions, and keep things moving — even without being asked.</p></div></div>
-        <div class="pillar"><div class="pillar-icon">II</div><div><h4>I'm honest about my expertise</h4><p>Strong in AR monitoring, invoicing, and payment follow-ups. Actively building bookkeeping skills through TESDA certification.</p></div></div>
-        <div class="pillar"><div class="pillar-icon">III</div><div><h4>I know your industry</h4><p>Construction and service businesses have unique operational pressures. I've lived them firsthand for 5+ years.</p></div></div>
-      </div>
-    </div>
-    <img src="https://i.imgur.com/iuzMgMM.png" alt="Jimarey An Cariquitan" class="about-photo">
-  </div>
-</section>
 
 <!-- SERVICES -->
-<section class="services" id="services">
-  <span class="section-eyebrow">What I Do</span>
-  <h2 class="section-heading">Three High-Impact Areas<br>Where I Drive Results</h2>
-  <p class="section-body">Specialized operations, finance, and administrative expertise — built from 5+ years of real business experience.</p>
-  <div class="services-grid">
-    <div class="svc">
-      <div class="svc-num">01</div>
-      <h3>Sales Operations & Pipeline Management</h3>
-      <p>I manage your sales process end-to-end so your team closes more deals with less chaos.</p>
-      <div class="svc-deliverables">
-        <span class="svc-del">CRM setup & management</span>
-        <span class="svc-del">Lead tracking & follow-up systems</span>
-        <span class="svc-del">Quotation & contract preparation</span>
-        <span class="svc-del">Sales reporting & pipeline visibility</span>
-        <span class="svc-del">Client coordination</span>
-      </div>
-      <div class="svc-outcome">Result: Higher closing rates · Fewer lost deals</div>
+<section class="sec services" id="services">
+  <div class="sec-head">
+    <div class="rv">
+      <span class="eyebrow">01 · Services</span>
+      <h2 class="h2"><span class="mask"><span>Three areas where I keep</span></span><span class="mask"><span style="transition-delay:.12s">your business in order.</span></span></h2>
     </div>
-    <div class="svc">
-      <div class="svc-num">02</div>
-      <h3>Finance & Accounts Receivable Support</h3>
-      <p>I monitor receivables, follow up on overdue accounts, and keep financial records organized.</p>
-      <div class="svc-deliverables">
-        <span class="svc-del">AR monitoring & aging reports</span>
-        <span class="svc-del">Invoice preparation & tracking</span>
-        <span class="svc-del">Payment follow-up systems</span>
-        <span class="svc-del">Financial data entry & record-keeping</span>
-        <span class="svc-del">Basic bookkeeping support (in progress)</span>
-      </div>
-      <div class="svc-outcome">Result: Faster collections · Better cash flow</div>
+    <div class="arrows rv">
+      <button class="arrow" id="svcPrev" aria-label="Previous service">&larr;</button>
+      <button class="arrow" id="svcNext" aria-label="Next service">&rarr;</button>
     </div>
-    <div class="svc">
-      <div class="svc-num">03</div>
-      <h3>Operations & Administrative Support</h3>
-      <p>I handle operational tasks that slow you down so you can focus on growing the business.</p>
-      <div class="svc-deliverables">
-        <span class="svc-del">Calendar & email management</span>
-        <span class="svc-del">Documentation & workflow systems</span>
-        <span class="svc-del">Data entry & report preparation</span>
-        <span class="svc-del">Project tracking & coordination</span>
-        <span class="svc-del">Customer support & scheduling</span>
+  </div>
+  <div class="hscroll" id="svcTrack">
+    <article class="svc">
+      <div class="svc-vis">
+        <div class="mv-row">New leads<i style="--w:80%"></i>12</div>
+        <div class="mv-row">Quotes sent<i style="--w:55%"></i>7</div>
+        <div class="mv-row">Contracts won<i style="--w:30%"></i>3</div>
       </div>
-      <div class="svc-outcome">Result: 10+ hours saved weekly · Less chaos</div>
+      <div class="svc-body">
+        <div class="svc-no">01</div>
+        <h3>Sales Operations & Pipeline Management</h3>
+        <p>I manage your sales process end to end so your team closes more deals with less chaos.</p>
+        <ul>
+          <li>CRM setup & management</li>
+          <li>Lead tracking & follow-up systems</li>
+          <li>Quotation & contract preparation</li>
+          <li>Sales reporting & pipeline visibility</li>
+          <li>Client coordination</li>
+        </ul>
+        <div class="res">Result: Higher closing rates · Fewer lost deals</div>
+      </div>
+    </article>
+    <article class="svc">
+      <div class="svc-vis">
+        <div class="mv-row">INV-1042<i style="--w:100%"></i><span class="chip ok">Paid</span></div>
+        <div class="mv-row">INV-1043<i style="--w:60%"></i><span class="chip due">Due soon</span></div>
+        <div class="mv-row">INV-1044<i style="--w:25%"></i><span class="chip late">Overdue</span></div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-no">02</div>
+        <h3>Finance & Accounts Receivable Support</h3>
+        <p>I monitor receivables, follow up on overdue accounts, and keep financial records organized.</p>
+        <ul>
+          <li>AR monitoring & aging reports</li>
+          <li>Invoice preparation & tracking</li>
+          <li>Payment follow-up systems</li>
+          <li>Financial data entry & record keeping</li>
+          <li>Basic bookkeeping support (in progress)</li>
+        </ul>
+        <div class="res">Result: Faster collections · Better cash flow</div>
+      </div>
+    </article>
+    <article class="svc">
+      <div class="svc-vis">
+        <div class="mv-row"><span class="mv-check on"></span>Update shared drive</div>
+        <div class="mv-row"><span class="mv-check on"></span>Confirm weekly schedule</div>
+        <div class="mv-row"><span class="mv-check"></span>Send team summary</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-no">03</div>
+        <h3>Operations & Administrative Support</h3>
+        <p>I handle the operational tasks that slow you down so you can focus on growing the business.</p>
+        <ul>
+          <li>Calendar & email management</li>
+          <li>Documentation & workflow systems</li>
+          <li>Data entry & report preparation</li>
+          <li>Project tracking & coordination</li>
+          <li>Customer support & scheduling</li>
+        </ul>
+        <div class="res">Result: 10+ hours saved weekly · Less chaos</div>
+      </div>
+    </article>
+  </div>
+  <div class="hprog"><span id="svcBar"></span></div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="sec cases" id="cases">
+  <div class="sec-head">
+    <div class="rv">
+      <span class="eyebrow">02 · Proven Results</span>
+      <h2 class="h2"><span class="mask"><span>Real businesses.</span></span><span class="mask"><span style="transition-delay:.12s">Real numbers.</span></span></h2>
+    </div>
+    <p class="lead rv" style="max-width:380px">Pick a project to see the problem, what I did, the tools involved, and the measurable outcome.</p>
+  </div>
+  <div class="cases-wrap">
+    <div class="case-list rv" id="caseList">
+      <button class="case-tab active"><b>01</b><span><small>Construction · Sales Ops</small>₱2.8M pipeline rebuilt</span></button>
+      <button class="case-tab"><b>02</b><span><small>Construction · Finance & AR</small>₱800K receivables recovered</span></button>
+      <button class="case-tab"><b>03</b><span><small>Service Business · CRM</small>Lead response cut in half</span></button>
+      <button class="case-tab"><b>04</b><span><small>Service Business · Operations</small>99% inventory accuracy</span></button>
+    </div>
+    <div class="case-panel rv">
+      <div class="case active">
+        <div class="case-tags"><span class="tag">Construction</span><span class="tag">Sales Operations</span></div>
+        <h3>Rebuilt a ₱2.8M/Month Sales Pipeline From Chaos to System</h3>
+        <div class="flow">
+          <div><small>The problem</small><p>A construction contractor was losing deals daily with no pipeline visibility, scattered follow-ups, and no system for tracking quotes.</p></div>
+          <div><small>What I did</small><p>Built a structured sales pipeline, created a follow-up system, established communication protocols, and introduced daily sales tracking reports.</p></div>
+        </div>
+        <div class="tools"><span class="tool">Excel</span><span class="tool">Google Sheets</span><span class="tool">CRM</span></div>
+        <div class="metrics">
+          <div class="metric"><b data-count data-pre="+" data-to="30" data-suf="%">+30%</b><span>Closing rate</span></div>
+          <div class="metric"><b data-count data-pre="₱" data-to="1.5" data-dec="1" data-suf="M+">₱1.5M+</b><span>New projects</span></div>
+          <div class="metric"><b data-count data-to="2" data-suf=" days">2 days</b><span>Faster proposals</span></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-tags"><span class="tag">Construction</span><span class="tag">Finance & AR</span></div>
+        <h3>Recovered ₱800K in Overdue Receivables in a Single Quarter</h3>
+        <div class="flow">
+          <div><small>The problem</small><p>A construction company was losing ₱500K to ₱1M annually with no AR tracking, no follow-up process, and zero visibility into outstanding balances.</p></div>
+          <div><small>What I did</small><p>Built AR aging reports in QuickBooks, implemented a weekly follow-up process, set up payment reminders, and created a live tracking dashboard.</p></div>
+        </div>
+        <div class="tools"><span class="tool">QuickBooks</span><span class="tool">Excel</span><span class="tool">Google Sheets</span></div>
+        <div class="metrics">
+          <div class="metric"><b data-count data-pre="₱" data-to="800" data-suf="K">₱800K</b><span>Recovered in Q1</span></div>
+          <div class="metric"><b data-count data-pre="+" data-to="20" data-suf="%">+20%</b><span>Collection rate</span></div>
+          <div class="metric"><b data-count data-to="15" data-suf=" days">15 days</b><span>Faster payment</span></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-tags"><span class="tag">Service Business</span><span class="tag">CRM & Admin</span></div>
+        <h3>Cut Lead Response Time in Half, With Zero Lost Inquiries</h3>
+        <div class="flow">
+          <div><small>The problem</small><p>A service business was losing inbound leads to slow responses and no tracking system, so potential clients were falling through the cracks.</p></div>
+          <div><small>What I did</small><p>Set up inbox management, built a lead tracking spreadsheet, organized email filters, managed the CRM daily, and established response standards.</p></div>
+        </div>
+        <div class="tools"><span class="tool">CRM</span><span class="tool">Gmail</span><span class="tool">Google Sheets</span></div>
+        <div class="metrics">
+          <div class="metric"><b data-count data-to="2" data-suf="×">2×</b><span>Faster response</span></div>
+          <div class="metric"><b data-count data-pre="+" data-to="25" data-suf="%">+25%</b><span>Engagement</span></div>
+          <div class="metric"><b data-count data-pre="~" data-to="0" data-suf="%">~0%</b><span>Lost inquiries</span></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="case-tags"><span class="tag">Service Business</span><span class="tag">Operations</span></div>
+        <h3>Achieved 99% Inventory Accuracy Through Systematic Tracking</h3>
+        <div class="flow">
+          <div><small>The problem</small><p>Inaccurate inventory and inconsistent shipment tracking caused reporting delays and operational bottlenecks.</p></div>
+          <div><small>What I did</small><p>Managed daily shipment logs, coordinated with suppliers and warehouse teams, built inventory update systems, and flagged discrepancies early.</p></div>
+        </div>
+        <div class="tools"><span class="tool">Excel</span><span class="tool">Google Sheets</span><span class="tool">Trello</span></div>
+        <div class="metrics">
+          <div class="metric"><b data-count data-to="99" data-suf="%">99%</b><span>Accuracy</span></div>
+          <div class="metric"><b data-count data-to="2" data-suf="×">2×</b><span>Faster updates</span></div>
+          <div class="metric"><b data-count data-pre="-" data-to="40" data-suf="%">-40%</b><span>Discrepancies</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- RESULTS -->
-<section class="results" id="results">
-  <span class="section-eyebrow">Proven Results</span>
-  <h2 class="section-heading">Real Businesses.<br>Real Numbers. Real Impact.</h2>
-  <p class="section-body">Every case study reflects actual work — with the problem, the approach, the tools, and the measurable outcome.</p>
-  <div class="results-grid">
-    <div class="rcard">
-      <div class="rcard-tags"><span class="rcard-tag">Construction</span><span class="rcard-tag">Sales Operations</span></div>
-      <h3>Rebuilt a ₱2.8M/Month Sales Pipeline From Chaos to System</h3>
-      <div class="rcard-section"><span class="rcard-section-label">The Problem</span><p class="rcard-text">A construction contractor was losing deals daily — no pipeline visibility, scattered follow-ups, no system for tracking quotes.</p></div>
-      <div class="rcard-section"><span class="rcard-section-label">What I Did</span><p class="rcard-text">Built a structured sales pipeline, created a follow-up system, established communication protocols, and introduced daily sales tracking.</p></div>
-      <div class="rcard-tools"><span class="rtool">Excel</span><span class="rtool">Google Sheets</span><span class="rtool">CRM</span></div>
-      <div class="rcard-metrics">
-        <div class="metric"><span class="metric-num">+30%</span><span class="metric-label">Closing Rate</span></div>
-        <div class="metric"><span class="metric-num">₱1.5M+</span><span class="metric-label">New Projects</span></div>
-        <div class="metric"><span class="metric-num">2 days</span><span class="metric-label">Faster Proposals</span></div>
-      </div>
-    </div>
-    <div class="rcard">
-      <div class="rcard-tags"><span class="rcard-tag">Construction</span><span class="rcard-tag">Finance & AR</span></div>
-      <h3>Recovered ₱800K in Overdue Receivables in a Single Quarter</h3>
-      <div class="rcard-section"><span class="rcard-section-label">The Problem</span><p class="rcard-text">A construction company was losing ₱500K–₱1M annually — no AR tracking, no follow-up process, zero visibility into balances.</p></div>
-      <div class="rcard-section"><span class="rcard-section-label">What I Did</span><p class="rcard-text">Built AR aging reports in QuickBooks, implemented weekly follow-up, set up payment reminders, created a live tracking dashboard.</p></div>
-      <div class="rcard-tools"><span class="rtool">QuickBooks</span><span class="rtool">Excel</span><span class="rtool">Google Sheets</span></div>
-      <div class="rcard-metrics">
-        <div class="metric"><span class="metric-num">₱800K</span><span class="metric-label">Recovered Q1</span></div>
-        <div class="metric"><span class="metric-num">+20%</span><span class="metric-label">Collection Rate</span></div>
-        <div class="metric"><span class="metric-num">15 days</span><span class="metric-label">Faster Payment</span></div>
-      </div>
-    </div>
-    <div class="rcard">
-      <div class="rcard-tags"><span class="rcard-tag">Service Business</span><span class="rcard-tag">CRM & Admin</span></div>
-      <h3>Cut Lead Response Time in Half — Zero Lost Inquiries</h3>
-      <div class="rcard-section"><span class="rcard-section-label">The Problem</span><p class="rcard-text">A service business was losing leads due to slow responses and no tracking system — clients were falling through the cracks.</p></div>
-      <div class="rcard-section"><span class="rcard-section-label">What I Did</span><p class="rcard-text">Set up inbox management, built a lead tracking spreadsheet, organized email filters, managed CRM daily, established response standards.</p></div>
-      <div class="rcard-tools"><span class="rtool">CRM</span><span class="rtool">Gmail</span><span class="rtool">Google Sheets</span></div>
-      <div class="rcard-metrics">
-        <div class="metric"><span class="metric-num">2×</span><span class="metric-label">Faster Response</span></div>
-        <div class="metric"><span class="metric-num">+25%</span><span class="metric-label">Engagement</span></div>
-        <div class="metric"><span class="metric-num">~0%</span><span class="metric-label">Lost Inquiries</span></div>
-      </div>
-    </div>
-    <div class="rcard">
-      <div class="rcard-tags"><span class="rcard-tag">Service Business</span><span class="rcard-tag">Operations</span></div>
-      <h3>Achieved 99% Inventory Accuracy Through Systematic Tracking</h3>
-      <div class="rcard-section"><span class="rcard-section-label">The Problem</span><p class="rcard-text">Inaccurate inventory and inconsistent shipment tracking were causing costly reporting delays and operational bottlenecks.</p></div>
-      <div class="rcard-section"><span class="rcard-section-label">What I Did</span><p class="rcard-text">Managed daily shipment logs, coordinated with suppliers, built inventory update systems, and flagged discrepancies proactively.</p></div>
-      <div class="rcard-tools"><span class="rtool">Excel</span><span class="rtool">Google Sheets</span><span class="rtool">Trello</span></div>
-      <div class="rcard-metrics">
-        <div class="metric"><span class="metric-num">99%</span><span class="metric-label">Accuracy</span></div>
-        <div class="metric"><span class="metric-num">2×</span><span class="metric-label">Faster Updates</span></div>
-        <div class="metric"><span class="metric-num">-40%</span><span class="metric-label">Discrepancies</span></div>
-      </div>
-    </div>
+<!-- PROCESS -->
+<section class="sec process" id="process">
+  <span class="eyebrow rv">03 · My Process</span>
+  <h2 class="h2 rv"><span class="mask"><span>How I work with</span></span><span class="mask"><span style="transition-delay:.12s">every new client.</span></span></h2>
+  <p class="lead rv" style="margin-top:1.2rem">A simple, structured path from first conversation to steady results. Step one is free.</p>
+  <div class="ptrack rv" id="ptrack">
+    <div class="pline"></div>
+    <div class="pstep"><div class="pnode">01</div><div><h4>Discovery Call</h4><p>A free 30-minute call to understand your business, your pain points, and the support you need most.</p></div></div>
+    <div class="pstep"><div class="pnode">02</div><div><h4>Business Assessment</h4><p>I review your workflows, tools, and processes to find gaps and quick wins we can act on right away.</p></div></div>
+    <div class="pstep"><div class="pnode">03</div><div><h4>Onboarding & Setup</h4><p>We align on tools, communication channels, reporting formats, and expectations, then I hit the ground running.</p></div></div>
+    <div class="pstep"><div class="pnode">04</div><div><h4>Execution & Delivery</h4><p>I take ownership of daily tasks: tracking, AR follow-ups, organized records, and keeping everything moving.</p></div></div>
+    <div class="pstep"><div class="pnode">05</div><div><h4>Review & Optimize</h4><p>We review results regularly, discuss what is working, and keep improving the systems over time.</p></div></div>
   </div>
 </section>
 
-<!-- MID CTA -->
-<div class="midcta">
-  <div>
-    <h2>These Results Could Be Yours.</h2>
-    <p>I'm currently accepting new clients. Let's talk about your biggest operational challenge.</p>
-  </div>
-  <a href="https://calendly.com/jimareyc/30min?month=2026-05" target="_blank" class="btn-nude">Book a Free 30-Min Call</a>
-</div>
-
-<!-- TOOLS -->
-<section class="tools" id="tools">
-  <span class="section-eyebrow">Tools & Platforms</span>
-  <h2 class="section-heading">Ready to Work in Your Stack</h2>
-  <p class="section-body">Comfortable with the tools modern businesses rely on — and quick to adapt to new ones.</p>
-  <div class="tools-flex">
-    <div class="tool"><span class="tool-dot"></span>QuickBooks</div>
-    <div class="tool"><span class="tool-dot"></span>Microsoft Excel</div>
-    <div class="tool"><span class="tool-dot"></span>Google Workspace</div>
-    <div class="tool"><span class="tool-dot"></span>Google Sheets</div>
-    <div class="tool"><span class="tool-dot"></span>Monday.com</div>
-    <div class="tool"><span class="tool-dot"></span>Trello</div>
-    <div class="tool"><span class="tool-dot"></span>Notion</div>
-    <div class="tool"><span class="tool-dot"></span>Slack</div>
-    <div class="tool"><span class="tool-dot"></span>Zoom</div>
-    <div class="tool"><span class="tool-dot"></span>Adobe Acrobat</div>
-    <div class="tool"><span class="tool-dot"></span>CRM Platforms</div>
-    <div class="tool"><span class="tool-dot"></span>AI Productivity Tools</div>
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="about-grid">
+    <div>
+      <span class="eyebrow rv">04 · About</span>
+      <h2 class="h2 rv" style="margin-bottom:1.6rem"><span class="mask"><span>I'm not a VA.</span></span><span class="mask"><span style="transition-delay:.12s">I'm an operations professional.</span></span></h2>
+      <p class="rv">My name is <strong>Jimarey An Cariquitan</strong>. I'm an El Salvador City-based Operations & Finance Support Specialist with 5+ years of experience inside the daily operations of construction and service businesses.</p>
+      <p class="rv">I have managed ₱2.8M monthly sales pipelines, chased overdue payments, prepared contracts, organized documentation systems, and stepped in to lead teams when needed. My steel industry background gives me a real understanding of how construction businesses run.</p>
+      <div class="pillars rv">
+        <div class="pillar"><i>I</i><div><h4>I take ownership</h4><span>I identify gaps, build solutions, and keep things moving, even without being asked.</span></div></div>
+        <div class="pillar"><i>II</i><div><h4>I'm honest about my expertise</h4><span>Strong in AR monitoring, invoicing, and payment follow-ups. Actively building bookkeeping skills through TESDA certification.</span></div></div>
+        <div class="pillar"><i>III</i><div><h4>I know your industry</h4><span>Construction and service businesses have unique operational pressures. I have lived them firsthand.</span></div></div>
+      </div>
+    </div>
+    <div class="about-vis rv">
+      <div class="about-back2"></div>
+      <div class="about-back"></div>
+      <img src="https://i.imgur.com/iuzMgMM.png" alt="Jimarey An Cariquitan holding a laptop">
+      <div class="chipf c1"><small>Experience</small>5+ years in operations</div>
+      <div class="chipf c2"><small>Niche</small>Construction & service</div>
+      <div class="chipf c3"><small>Based in</small>El Salvador City,<br>Misamis Oriental</div>
+    </div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
-<section class="experience" id="experience">
-  <span class="section-eyebrow">Work History</span>
-  <h2 class="section-heading">5+ Years Inside<br>Real Business Operations</h2>
-  <div class="exp-list">
-    <div class="exp-item">
-      <div class="exp-period">Feb 2023 – Mar 2025<span>Construction · Sales Ops</span></div>
-      <div>
-        <div class="exp-role">Sales Engineer</div>
-        <div class="exp-company">DN-CDO Steel Corporation · Davao, Philippines</div>
-        <p class="exp-summary">Owned end-to-end sales operations for a ₱2.8M/month construction materials pipeline — managing prospecting, proposal preparation, contract negotiation, AR monitoring, and client management.</p>
-        <ul class="exp-achievements">
-          <li>Managed and grew a <strong>₱2.8M+ monthly sales pipeline</strong></li>
-          <li>Improved AR collections by <strong>20%</strong> through systematic follow-up</li>
-          <li>Reduced proposal turnaround by <strong>2 days</strong> through template standardization</li>
-          <li>Acted as de facto Sales Coordinator — keeping daily reports from hitting zero</li>
-          <li>Contributed to <strong>₱1.5M+ in new project wins</strong></li>
-        </ul>
-      </div>
+<section class="sec exp" id="experience">
+  <span class="eyebrow rv">05 · Work History</span>
+  <h2 class="h2 rv" style="margin-bottom:3rem"><span class="mask"><span>Inside real business</span></span><span class="mask"><span style="transition-delay:.12s">operations.</span></span></h2>
+  <div class="exp-item rv">
+    <div class="exp-per">Feb 2023 to Mar 2025<span>Construction · Sales Ops</span></div>
+    <div>
+      <h3>Sales Engineer</h3>
+      <div class="exp-co">DN-CDO Steel Corporation</div>
+      <p>Owned end-to-end sales operations for a ₱2.8M/month construction materials pipeline, covering prospecting, proposal preparation, contract negotiation, AR monitoring, and client management.</p>
+      <ul>
+        <li>Managed and grew a <strong>₱2.8M+ monthly sales pipeline</strong></li>
+        <li>Improved AR collections by <strong>20%</strong> through systematic follow-up</li>
+        <li>Reduced proposal turnaround by <strong>2 days</strong> through template standardization</li>
+        <li>Acted as de facto Sales Coordinator, keeping daily sales reports from hitting zero</li>
+        <li>Contributed to <strong>₱1.5M+ in new project wins</strong></li>
+      </ul>
     </div>
-    <div class="exp-item">
-      <div class="exp-period">Sep 2021 – Jan 2023<span>Construction · Admin Ops</span></div>
-      <div>
-        <div class="exp-role">Sales Coordinator / Operations Support</div>
-        <div class="exp-company">DN-CDO Steel Corporation · Davao, Philippines</div>
-        <p class="exp-summary">Provided full operations and administrative support to a 7-person sales engineering team — building tracking systems, documentation workflows, and front desk operations.</p>
-        <ul class="exp-achievements">
-          <li>Supported <strong>7 Sales Engineers</strong> with daily operations</li>
-          <li>Prepared quotations, contracts, and warranty documents</li>
-          <li>Built sales tracking systems and reporting templates</li>
-          <li>Managed front desk, customer inquiries, and scheduling</li>
-        </ul>
-      </div>
+  </div>
+  <div class="exp-item rv">
+    <div class="exp-per">Sep 2021 to Jan 2023<span>Construction · Admin Ops</span></div>
+    <div>
+      <h3>Sales Coordinator / Operations Support</h3>
+      <div class="exp-co">DN-CDO Steel Corporation</div>
+      <p>Provided full operations and administrative support to a 7-person sales engineering team, building tracking systems, documentation workflows, and front desk operations.</p>
+      <ul>
+        <li>Supported <strong>7 Sales Engineers</strong> with daily operations</li>
+        <li>Prepared quotations, contracts, and warranty documents</li>
+        <li>Built sales tracking systems and reporting templates</li>
+        <li>Managed front desk, customer inquiries, and scheduling</li>
+      </ul>
     </div>
-    <div class="exp-item">
-      <div class="exp-period">2021<span>Remote · US-Based Client</span></div>
-      <div>
-        <div class="exp-role">Executive & Administrative Assistant</div>
-        <div class="exp-company">DMV Event Production · Maryland, USA (Remote)</div>
-        <p class="exp-summary">Provided remote EA support — building their CRM from scratch, managing inbound leads, and handling digital marketing and client outreach.</p>
-        <ul class="exp-achievements">
-          <li>Built a fully organized <strong>CRM system on Monday.com from zero</strong></li>
-          <li>Managed all inbound leads across email and social media</li>
-          <li>Handled executive calendar management and email coordination</li>
-          <li>Executed social media management and cold calling campaigns</li>
-        </ul>
-      </div>
+  </div>
+  <div class="exp-item rv">
+    <div class="exp-per">2021 · Remote<span>US-based client</span></div>
+    <div>
+      <h3>Executive & Administrative Assistant</h3>
+      <div class="exp-co">DMV Event Production · Maryland, USA</div>
+      <p>Provided remote EA support, building a CRM from scratch, managing inbound leads, and handling digital marketing and client outreach.</p>
+      <ul>
+        <li>Built a fully organized <strong>CRM system on Monday.com from zero</strong></li>
+        <li>Managed all inbound leads across email and social media</li>
+        <li>Handled executive calendar management and email coordination</li>
+        <li>Executed social media management and cold calling campaigns</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- CERTIFICATIONS -->
-<section class="certs" id="certifications">
-  <span class="section-eyebrow">Certifications</span>
-  <h2 class="section-heading">Verified Skills.<br>Continuous Growth.</h2>
-  <p class="section-body">Government-certified training in finance, operations, and professional development.</p>
-  <div class="certs-grid">
-    <div class="cert">
-      <span class="cert-cat">TESDA · Finance</span>
-      <div class="cert-name">Introduction to Bookkeeping</div>
-      <div class="cert-by">eTESDA Online Program</div>
-      <div class="cert-date">February 2025</div>
+<section class="sec certs" id="certifications">
+  <div class="sec-head">
+    <div class="rv">
+      <span class="eyebrow">06 · Certifications</span>
+      <h2 class="h2"><span class="mask"><span>Verified skills.</span></span><span class="mask"><span style="transition-delay:.12s">Continuous growth.</span></span></h2>
     </div>
-    <div class="cert">
-      <span class="cert-cat">TESDA · Finance</span>
-      <div class="cert-name">Journalizing Transactions</div>
-      <div class="cert-by">eTESDA Online Program</div>
-      <div class="cert-date">June 2025</div>
-    </div>
-    <div class="cert">
-      <span class="cert-cat">BSP · TESDA · BDO</span>
-      <div class="cert-name">Debt Management Module</div>
-      <div class="cert-by">Bangko Sentral ng Pilipinas & BDO Foundation</div>
-      <div class="cert-date">February 2025</div>
-    </div>
-    <div class="cert">
-      <span class="cert-cat">BSP · TESDA · BDO</span>
-      <div class="cert-name">Budgeting and Saving Module</div>
-      <div class="cert-by">Bangko Sentral ng Pilipinas & BDO Foundation</div>
-      <div class="cert-date">February 2025</div>
-    </div>
-    <div class="cert">
-      <span class="cert-cat">TESDA · Finance</span>
-      <div class="cert-name">Posting Transactions</div>
-      <div class="cert-by">eTESDA Online Program</div>
-      <div class="cert-date">June 2026</div>
+    <div class="arrows rv">
+      <button class="arrow" id="certPrev" aria-label="Previous">&larr;</button>
+      <button class="arrow" id="certNext" aria-label="Next">&rarr;</button>
     </div>
   </div>
+  <div class="hscroll" id="certTrack">
+    <div class="cert"><small>TESDA · Finance</small><h4>Introduction to Bookkeeping</h4><span>eTESDA Online Program</span><em>February 2025</em></div>
+    <div class="cert"><small>TESDA · Finance</small><h4>Journalizing Transactions</h4><span>eTESDA Online Program</span><em>June 2025</em></div>
+    <div class="cert"><small>TESDA · Finance</small><h4>Posting Transactions</h4><span>eTESDA Online Program</span><em>June 2026</em></div>
+    <div class="cert"><small>BSP · TESDA · BDO</small><h4>Debt Management Module</h4><span>Bangko Sentral ng Pilipinas & BDO Foundation</span><em>February 2025</em></div>
+    <div class="cert"><small>BSP · TESDA · BDO</small><h4>Budgeting and Saving Module</h4><span>Bangko Sentral ng Pilipinas & BDO Foundation</span><em>February 2025</em></div>
+    <div class="cert"><small>TESDA · Communication</small><h4>Participating in Workplace Communication</h4><span>eTESDA Online Program</span><em>December 2024</em></div>
+  </div>
+  <div class="hprog"><span id="certBar"></span></div>
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="testimonials" id="testimonials">
-  <span class="section-eyebrow">Social Proof</span>
-  <h2 class="section-heading">What the People<br>I've Worked With Say</h2>
-  <div class="tgrid">
-    <div class="tcard">
-      <p class="tcard-body">"Jimarey is one of those rare people who takes full ownership without being asked. Whenever I wasn't around, she would step in and manage the sales team on my behalf — making sure we never hit zero in our daily sales report. She organized workflows and documentation seamlessly. Even during her transition from Sales Coordinator to Sales Engineer, she managed both roles simultaneously just to keep everything aligned. I truly owe a lot to her initiative and dedication."</p>
-      <div class="tcard-footer">
-        <div class="tcard-avatar">SM</div>
-        <div>
-          <div class="tcard-name">Engr. Susielyn B. Mendez</div>
-          <div class="tcard-role">Operations & Marketing Manager · DN-CDO Steel Corp / DN Group of Companies</div>
-        </div>
+<section class="sec testi" id="testimonials">
+  <span class="eyebrow rv" style="text-align:center">07 · Social Proof</span>
+  <div class="tcar rv">
+    <div class="tslides" id="tslides">
+      <div class="ts active">
+        <blockquote>Jimarey is one of those rare people who takes full ownership without being asked. Whenever I was not around, she would step in and manage the sales team on my behalf, making sure we never hit zero in our daily sales report. She organized workflows and documentation seamlessly. Even during her transition from Sales Coordinator to Sales Engineer, she managed both roles simultaneously just to keep everything aligned.</blockquote>
+        <div class="ts-by"><div class="ts-av">SM</div><div><b>Engr. Susielyn B. Mendez</b><span>Operations & Marketing Manager · DN-CDO Steel Corp / DN Group of Companies</span></div></div>
+      </div>
+      <div class="ts">
+        <blockquote>Working with Jimarey was a great experience. She built an organized CRM system from scratch using Monday.com, a platform we were both new to. She figured it out and delivered something we could actually use to monitor everything in one place. She also handled social media management and cold calling with real confidence.</blockquote>
+        <div class="ts-by"><div class="ts-av">DK</div><div><b>Mr. Divine Kemayu</b><span>Owner · DMV Event Production, Maryland, USA</span></div></div>
+      </div>
+      <div class="ts">
+        <blockquote>Jimarey helps me tailor my daily sales and organize my files. It made it easy for me to handle multiple clients because she is a very organized person. We can find files easily, track client records, and monitor every transaction until it is done.</blockquote>
+        <div class="ts-by"><div class="ts-av">ME</div><div><b>Mariel Epondulan</b><span>Sales Engineer · DN-CDO Steel Corporation</span></div></div>
       </div>
     </div>
-    <div class="tcard">
-      <p class="tcard-body">"Jimarey helps me tailor my daily sales and organize my files. It made it easy for me to handle multiple clients because she is a very organized person — we can find files easily, track client records, and monitor every transaction until it's done."</p>
-      <div class="tcard-footer">
-        <div class="tcard-avatar">ME</div>
-        <div>
-          <div class="tcard-name">Mariel Epondulan</div>
-          <div class="tcard-role">Sales Engineer · DN-CDO Steel Corporation</div>
-        </div>
-      </div>
-    </div>
-    <div class="tcard">
-      <p class="tcard-body">"Working with Jimarey was a great experience. She built an organized CRM system from scratch using Monday.com — a platform we were both new to. She dove in, figured it out, and delivered something we could actually use to monitor everything in one place. She also handled social media management and cold calling with real confidence. She did great work and I genuinely learned a lot from working alongside her."</p>
-      <div class="tcard-footer">
-        <div class="tcard-avatar">DK</div>
-        <div>
-          <div class="tcard-name">Mr. Divine Kemayu</div>
-          <div class="tcard-role">Owner · DMV Event Production, Maryland, USA</div>
-        </div>
-      </div>
+    <div class="tnav">
+      <div class="dots" id="tdots"><button class="on" aria-label="Testimonial 1"></button><button aria-label="Testimonial 2"></button><button aria-label="Testimonial 3"></button></div>
+      <div class="arrows"><button class="arrow" id="tPrev" aria-label="Previous">&larr;</button><button class="arrow" id="tNext" aria-label="Next">&rarr;</button></div>
     </div>
   </div>
 </section>
 
-<!-- HOW I WORK -->
-<section style="background:var(--nude);padding:6rem 5rem" id="process">
-  <span class="section-eyebrow">My Process</span>
-  <h2 class="section-heading">How I Work With<br>Every New Client</h2>
-  <p class="section-body">A simple, structured process that gets you from chaos to clarity — without the guesswork.</p>
-
-  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:4rem;position:relative">
-
-    <!-- Connecting line -->
-    <div style="position:absolute;top:36px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--red),rgba(192,57,43,0.2));z-index:0"></div>
-
-    <!-- Step 1 -->
-    <div style="text-align:center;padding:0 1rem;position:relative;z-index:1">
-      <div style="width:72px;height:72px;border-radius:50%;background:var(--red);color:var(--white);font-family:'DM Serif Display',serif;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;box-shadow:0 4px 16px rgba(192,57,43,0.25)">01</div>
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">Discovery Call</h4>
-      <p style="font-size:0.75rem;color:var(--muted);line-height:1.65;font-weight:300">We have a free 30-minute call to understand your business, your pain points, and what kind of support you need most.</p>
-    </div>
-
-    <!-- Step 2 -->
-    <div style="text-align:center;padding:0 1rem;position:relative;z-index:1">
-      <div style="width:72px;height:72px;border-radius:50%;background:var(--white);color:var(--red);font-family:'DM Serif Display',serif;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;border:2px solid var(--red);box-shadow:0 4px 16px rgba(192,57,43,0.1)">02</div>
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">Business Assessment</h4>
-      <p style="font-size:0.75rem;color:var(--muted);line-height:1.65;font-weight:300">I review your current workflows, tools, and processes to identify gaps, inefficiencies, and quick wins we can act on immediately.</p>
-    </div>
-
-    <!-- Step 3 -->
-    <div style="text-align:center;padding:0 1rem;position:relative;z-index:1">
-      <div style="width:72px;height:72px;border-radius:50%;background:var(--white);color:var(--red);font-family:'DM Serif Display',serif;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;border:2px solid var(--red);box-shadow:0 4px 16px rgba(192,57,43,0.1)">03</div>
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">Onboarding & Setup</h4>
-      <p style="font-size:0.75rem;color:var(--muted);line-height:1.65;font-weight:300">We align on tools, communication channels, reporting formats, and expectations. I get access to what I need and hit the ground running.</p>
-    </div>
-
-    <!-- Step 4 -->
-    <div style="text-align:center;padding:0 1rem;position:relative;z-index:1">
-      <div style="width:72px;height:72px;border-radius:50%;background:var(--white);color:var(--red);font-family:'DM Serif Display',serif;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;border:2px solid var(--red);box-shadow:0 4px 16px rgba(192,57,43,0.1)">04</div>
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">Execution & Delivery</h4>
-      <p style="font-size:0.75rem;color:var(--muted);line-height:1.65;font-weight:300">I take ownership of your operations — managing tasks, tracking progress, following up on AR, organizing records, and keeping everything moving.</p>
-    </div>
-
-    <!-- Step 5 -->
-    <div style="text-align:center;padding:0 1rem;position:relative;z-index:1">
-      <div style="width:72px;height:72px;border-radius:50%;background:var(--white);color:var(--red);font-family:'DM Serif Display',serif;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;border:2px solid var(--red);box-shadow:0 4px 16px rgba(192,57,43,0.1)">05</div>
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">Review & Optimize</h4>
-      <p style="font-size:0.75rem;color:var(--muted);line-height:1.65;font-weight:300">We review results regularly, discuss what's working, and continuously improve systems so your business keeps getting better over time.</p>
-    </div>
-
+<!-- TOOLS MARQUEE -->
+<div class="marq" aria-label="Tools and platforms">
+  <div class="marq-track">
+    <span>QuickBooks</span><span>Microsoft Excel</span><span>Google Workspace</span><span>Google Sheets</span><span>Monday.com</span><span>Trello</span><span>Notion</span><span>Slack</span><span>Zoom</span><span>Adobe Acrobat</span><span>CRM Platforms</span><span>AI Productivity Tools</span>
+    <span>QuickBooks</span><span>Microsoft Excel</span><span>Google Workspace</span><span>Google Sheets</span><span>Monday.com</span><span>Trello</span><span>Notion</span><span>Slack</span><span>Zoom</span><span>Adobe Acrobat</span><span>CRM Platforms</span><span>AI Productivity Tools</span>
   </div>
+</div>
 
-  <!-- Bottom CTA -->
-  <div style="text-align:center;margin-top:4rem;padding:2.5rem;background:var(--nude2);border:1px solid var(--border)">
-    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1.25rem;font-weight:300">Ready to start? Step 1 is completely free — no commitment required.</p>
-    <a href="https://calendly.com/jimareyc/30min?month=2026-05" target="_blank" class="btn-red">Book Your Free Discovery Call</a>
-  </div>
-
-</section>
-<section style="background:var(--nude2);padding:6rem 5rem" id="faq">
-  <span class="section-eyebrow">FAQ</span>
-  <h2 class="section-heading">Common Questions<br>Before We Work Together</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:3.5rem">
-    <div style="background:var(--white);border:1px solid var(--border);padding:2rem">
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">What are your rates?</h4>
-      <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;font-weight:300">My rates start at <strong style="color:var(--red)">$7/hour</strong> or <strong style="color:var(--red)">$800/month</strong> for part-time engagements. Full-time and long-term arrangements are negotiable based on scope. Book a free call to discuss what fits your needs.</p>
+<!-- FAQ -->
+<section class="sec faq" id="faq">
+  <div class="faq-grid">
+    <div>
+      <span class="eyebrow rv">08 · FAQ</span>
+      <h2 class="h2 rv"><span class="mask"><span>Questions before</span></span><span class="mask"><span style="transition-delay:.12s">we work together.</span></span></h2>
     </div>
-    <div style="background:var(--white);border:1px solid var(--border);padding:2rem">
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">What is your availability?</h4>
-      <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;font-weight:300">I'm based in <strong style="color:var(--text)">El Salvador City, Misamis Oriental, Philippines (PHT, UTC+8)</strong> and available for both part-time and full-time remote engagements. I can adjust hours to overlap with your timezone.</p>
-    </div>
-    <div style="background:var(--white);border:1px solid var(--border);padding:2rem">
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">What industries do you specialize in?</h4>
-      <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;font-weight:300">I have the deepest experience in <strong style="color:var(--text)">construction and service businesses</strong>, but my systems and operations skills transfer well to any industry that needs organized workflows and financial tracking.</p>
-    </div>
-    <div style="background:var(--white);border:1px solid var(--border);padding:2rem">
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">Are you available for full-time roles?</h4>
-      <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;font-weight:300">Yes! I'm open to both <strong style="color:var(--text)">freelance/project-based</strong> and <strong style="color:var(--text)">full-time remote</strong> positions. Let's discuss what works best for your business during our discovery call.</p>
-    </div>
-    <div style="background:var(--white);border:1px solid var(--border);padding:2rem">
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">How do we get started?</h4>
-      <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;font-weight:300">Simply book a <strong style="color:var(--red)">free 30-minute discovery call</strong> via Calendly. We'll discuss your needs, I'll share how I can help, and we'll agree on next steps. No commitment required.</p>
-    </div>
-    <div style="background:var(--white);border:1px solid var(--border);padding:2rem">
-      <h4 style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.5rem">What tools do you work with?</h4>
-      <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;font-weight:300">I'm comfortable with <strong style="color:var(--text)">QuickBooks, Excel, Google Workspace, Monday.com, Trello, Notion, Slack,</strong> and most CRM platforms. I adapt quickly to new tools your team already uses.</p>
+    <div class="rv" id="faqList">
+      <div class="fq open"><button>What are your rates?<i>+</i></button><div class="fa"><div><p>My rates start at <strong>$7/hour</strong> or <strong>$800/month</strong> for part-time engagements. Full-time and long-term arrangements are negotiable based on scope. Book a free call to discuss what fits your needs.</p></div></div></div>
+      <div class="fq"><button>What is your availability?<i>+</i></button><div class="fa"><div><p>I am based in El Salvador City, Misamis Oriental, Philippines (PHT, UTC+8) and available for part-time and full-time remote engagements. I can adjust my hours to overlap with your timezone.</p></div></div></div>
+      <div class="fq"><button>What industries do you specialize in?<i>+</i></button><div class="fa"><div><p>My deepest experience is in construction and service businesses. My systems and operations skills transfer well to any industry that needs organized workflows and financial tracking.</p></div></div></div>
+      <div class="fq"><button>Are you open to full-time roles?<i>+</i></button><div class="fa"><div><p>Yes. I am open to both freelance or project-based work and full-time remote positions. We can discuss what works best for your business during the discovery call.</p></div></div></div>
+      <div class="fq"><button>How do we get started?<i>+</i></button><div class="fa"><div><p>Book a <strong>free 30-minute discovery call</strong> through Calendly. We will talk about your needs, how I can help, and the next steps. No commitment required.</p></div></div></div>
+      <div class="fq"><button>What tools do you work with?<i>+</i></button><div class="fa"><div><p>QuickBooks, Excel, Google Workspace, Monday.com, Trello, Notion, Slack, and most CRM platforms. I adapt quickly to the tools your team already uses.</p></div></div></div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
-  <div class="contact-wrap">
-    <span class="section-eyebrow">Let's Work Together</span>
-    <h2 class="section-heading">Ready to Bring Order<br>to Your Operations?</h2>
-    <p class="contact-desc">I'm currently accepting new clients. If you're a construction or service business looking for reliable operations and finance support — I'd love to talk.</p>
-    <div class="contact-box">
-      <a href="https://calendly.com/jimareyc/30min?month=2026-05" target="_blank" class="contact-primary-btn">Book a Free 30-Min Discovery Call</a>
-      <div class="contact-links-grid">
-        <a href="mailto:jimareyc@gmail.com" class="contact-link">✉ Send an Email</a>
-        <a href="https://wa.me/639061684007" target="_blank" class="contact-link">WhatsApp Me</a>
-        <a href="https://www.linkedin.com/in/jimareyancariquitan" target="_blank" class="contact-link">LinkedIn Profile</a>
-        <a href="https://www.facebook.com/jimareyan.cariquitan/" target="_blank" class="contact-link">Facebook Page</a>
-      </div>
-      <div class="contact-details">jimareyc@gmail.com · +63 906 168 4007 · El Salvador City, Misamis Oriental, Philippines<br>Available for Remote & Local Engagements</div>
-    </div>
+  <span class="eyebrow rv">Let's work together</span>
+  <h2 class="rv"><span class="mask"><span>Let's bring order</span></span><span class="mask"><span style="transition-delay:.12s">to your operations.</span></span></h2>
+  <p class="lead rv">I am currently accepting new clients. If you run a construction or service business and need reliable operations and finance support, I would love to talk.</p>
+  <div class="clinks rv">
+    <a class="btn" href="https://calendly.com/jimareyc/30min?month=2026-05" target="_blank" rel="noopener">Book a Free 30-Min Call</a>
+    <a class="btn ghost" href="mailto:jimareyc@gmail.com">Email</a>
+    <a class="btn ghost" href="https://wa.me/639061684007" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/jimareyancariquitan" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://www.facebook.com/jimareyan.cariquitan/" target="_blank" rel="noopener">Facebook</a>
   </div>
+  <div class="cinfo rv">jimareyc@gmail.com · +63 906 168 4007<br>El Salvador City, Misamis Oriental, Philippines · Available for remote and local engagements</div>
 </section>
 
 <footer>
-  <div class="footer-copy">© 2026 Jimarey An Cariquitan · Operations & Finance Support Specialist · El Salvador City, Misamis Oriental, Philippines</div>
-  <div class="footer-logo">JA</div>
+  <p>© 2026 Jimarey An Cariquitan · Operations & Finance Support Specialist · El Salvador City, Misamis Oriental, Philippines</p>
+  <b>JA</b>
 </footer>
 
 <script>
-document.addEventListener('DOMContentLoaded',function(){
-  document.body.innerHTML=document.body.innerHTML.replace(/—/g,' ');
-});
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* scroll progress + nav */
+  var prog=$('#progress'),nav=$('#nav');
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    nav.classList.toggle('scrolled',h.scrollTop>30);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* split hero headlines into words */
+  $$('[data-split]').forEach(function(h){
+    var words=h.textContent.trim().split(/\s+/),i=0;
+    h.innerHTML=words.map(function(w){
+      var s='<span class="w"><span style="--i:'+(i++)+'">'+w+'</span></span>';
+      return s;
+    }).join('');
+  });
+
+  /* count up */
+  function countUp(el){
+    var to=parseFloat(el.dataset.to),dec=+el.dataset.dec||0,pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+    if(reduce){el.textContent=pre+to.toFixed(dec)+suf;return}
+    var t0=performance.now(),dur=1500;
+    function tick(t){
+      var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+      el.textContent=pre+(to*e).toFixed(dec)+suf;
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* reveal on scroll */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        if(e.target.id==='ptrack'){e.target.classList.add('in')}
+        $$('[data-count]',e.target).forEach(countUp);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15});
+  $$('.rv').forEach(function(el){io.observe(el)});
+  /* mask headings inside non-rv parents */
+  $$('.mask').forEach(function(m){
+    if(!m.closest('.rv')){io.observe(m)}
+  });
+
+  /* hero slider */
+  var slides=$$('.st'),fgs=$$('.fg'),scrs=$$('.scr'),segs=$$('.seg');
+  var counter=$('#counter'),playBtn=$('#playBtn');
+  var cur=0,playing=!reduce,timer=null,DUR=8000;
+  document.documentElement.style.setProperty('--dur',(DUR/1000)+'s');
+  if(reduce){playBtn.style.display='none'}
+  function go(n){
+    n=(n+slides.length)%slides.length;
+    var prev=cur;
+    if(n!==prev){
+      slides[prev].classList.remove('active');
+      slides[prev].classList.add('leaving');
+      (function(p){setTimeout(function(){slides[p].classList.remove('leaving')},900)})(prev);
+    }
+    cur=n;
+    slides[cur].classList.add('active');
+    fgs.forEach(function(f,i){f.classList.toggle('active',i===cur)});
+    scrs.forEach(function(s,i){s.classList.toggle('active',i===cur)});
+    segs.forEach(function(s,i){
+      s.classList.remove('run');
+      s.classList.toggle('done',i<cur||(i===cur&&!playing));
+    });
+    if(playing){
+      void segs[cur].offsetWidth;
+      segs[cur].classList.add('run');
+    }
+    counter.innerHTML='0'+(cur+1)+' <span>/ 04</span>';
+    clearTimeout(timer);
+    if(playing){timer=setTimeout(function(){go(cur+1)},DUR)}
+  }
+  $('#hNext').addEventListener('click',function(){go(cur+1)});
+  $('#hPrev').addEventListener('click',function(){go(cur-1)});
+  segs.forEach(function(s,i){s.addEventListener('click',function(){go(i)})});
+  playBtn.addEventListener('click',function(){
+    playing=!playing;
+    playBtn.textContent=playing?'Pause':'Play';
+    go(cur);
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){clearTimeout(timer)}else if(playing){go(cur)}
+  });
+  go(0);
+
+  /* laptop screen scaling */
+  var screen=$('#screen');
+  function fit(){screen.style.setProperty('--s',screen.clientWidth/640)}
+  if(window.ResizeObserver){new ResizeObserver(fit).observe(screen)}
+  window.addEventListener('resize',fit);fit();
+
+  /* mouse parallax */
+  var stage=$('#stage'),lap=$('#laptop');
+  if(!reduce&&window.matchMedia('(pointer:fine)').matches){
+    stage.addEventListener('mousemove',function(e){
+      var r=stage.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      lap.style.setProperty('--ry',(x*8)+'deg');
+      lap.style.setProperty('--rx',(-y*6)+'deg');
+      stage.style.setProperty('--px',x);
+      stage.style.setProperty('--py',y);
+    });
+    stage.addEventListener('mouseleave',function(){
+      lap.style.setProperty('--ry','0deg');lap.style.setProperty('--rx','0deg');
+      stage.style.setProperty('--px',0);stage.style.setProperty('--py',0);
+    });
+  }
+
+  /* horizontal scrollers */
+  function scroller(trackId,prevId,nextId,barId){
+    var t=$('#'+trackId),bar=$('#'+barId);
+    function step(){var c=t.children[0];return c?c.getBoundingClientRect().width+24:320}
+    function upd(){
+      var max=t.scrollWidth-t.clientWidth;
+      var ratio=t.clientWidth/t.scrollWidth;
+      bar.style.width=Math.max(12,ratio*100)+'%';
+      bar.style.left=(max>0?(t.scrollLeft/max)*(100-Math.max(12,ratio*100)):0)+'%';
+    }
+    var p=$('#'+prevId),n=$('#'+nextId);
+    if(p)p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'})});
+    if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'})});
+    t.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);upd();
+    var down=false,sx=0,sl=0,moved=false;
+    t.addEventListener('mousedown',function(e){down=true;moved=false;sx=e.pageX;sl=t.scrollLeft;t.classList.add('drag')});
+    window.addEventListener('mouseup',function(){down=false;t.classList.remove('drag')});
+    window.addEventListener('mousemove',function(e){
+      if(!down)return;
+      var dx=e.pageX-sx;if(Math.abs(dx)>3)moved=true;
+      t.scrollLeft=sl-dx;
+    });
+  }
+  scroller('svcTrack','svcPrev','svcNext','svcBar');
+  scroller('certTrack','certPrev','certNext','certBar');
+
+  /* case showcase */
+  var tabs=$$('.case-tab'),cases=$$('.case');
+  tabs.forEach(function(tab,i){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){t.classList.remove('active')});
+      cases.forEach(function(c){c.classList.remove('active')});
+      tab.classList.add('active');
+      cases[i].classList.add('active');
+      $$('[data-count]',cases[i]).forEach(countUp);
+    });
+  });
+  var firstCase=cases[0];
+  var caseIO=new IntersectionObserver(function(en){
+    en.forEach(function(e){
+      if(e.isIntersecting){$$('[data-count]',firstCase).forEach(countUp);caseIO.disconnect()}
+    });
+  },{threshold:.3});
+  caseIO.observe($('.case-panel'));
+
+  /* testimonials */
+  var ts=$$('.ts'),dots=$$('#tdots button'),ti=0,tt=null;
+  function showT(n){
+    ti=(n+ts.length)%ts.length;
+    ts.forEach(function(s,i){s.classList.toggle('active',i===ti)});
+    dots.forEach(function(d,i){d.classList.toggle('on',i===ti)});
+    clearTimeout(tt);
+    if(!reduce){tt=setTimeout(function(){showT(ti+1)},12000)}
+  }
+  $('#tNext').addEventListener('click',function(){showT(ti+1)});
+  $('#tPrev').addEventListener('click',function(){showT(ti-1)});
+  dots.forEach(function(d,i){d.addEventListener('click',function(){showT(i)})});
+  showT(0);
+
+  /* faq */
+  $$('.fq').forEach(function(q){
+    $('button',q).addEventListener('click',function(){
+      var open=q.classList.contains('open');
+      $$('.fq').forEach(function(o){o.classList.remove('open')});
+      if(!open)q.classList.add('open');
+    });
+  });
+})();
 </script>
 </body>
 </html>
